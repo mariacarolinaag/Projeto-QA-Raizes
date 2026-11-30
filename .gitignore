@@ -1,0 +1,9 @@
+node_modules/
+coverage/
+.env
+*.log
+!raizes-do-nordeste-qa/evidencias/**/*.log
+~$*
+!raizes-do-nordeste-qa/sistema/logs/api.log
+
+rodar-testes.bat
