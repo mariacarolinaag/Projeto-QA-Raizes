@@ -1,0 +1,2399 @@
+{
+  "info": {
+    "name": "Raízes do Nordeste – Testes de API, Integração e Sistema",
+    "description": "Feature: Realização de Pedido com Pagamento Simulado. Cada requisição referencia o critério de aceitação (CA), requisito (RF/RNF/RQ) e caso de teste (CT-API).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00 · Preparação do ambiente",
+      "description": "Reinicia a massa de dados para garantir testes reprodutíveis.",
+      "item": [
+        {
+          "name": "Reiniciar dados da API",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/test/reset"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reiniciar serviço de pagamento simulado",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{pagUrl}}/admin/reset"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 204\", () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-01 · Saúde da API e do serviço de pagamento (RQ08)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/saude"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Tempo de resposta < 1000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1000));",
+                  "pm.test('API e pagamento operacionais', () => { const r = pm.response.json(); pm.expect(r.status).to.eql('ok'); pm.expect(r.pagamento).to.eql('ok'); });",
+                  "pm.test('Resposta possui ID de rastreio (X-Request-Id)', () => pm.response.to.have.header('X-Request-Id'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login – cliente Ana (300 pontos)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@teste.com\",\n  \"senha\": \"Teste@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.environment.set(\"tokenAna\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login – cliente Bruno (50 pontos)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"bruno@teste.com\",\n  \"senha\": \"Teste@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.environment.set(\"tokenBruno\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login – gerente Recife (u1)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"gerente.boaviagem@raizes.com\",\n  \"senha\": \"Teste@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.environment.set(\"tokenGerenteU1\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login – gerente Caruaru (u2)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"gerente.caruaru@raizes.com\",\n  \"senha\": \"Teste@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.environment.set(\"tokenGerenteU2\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login – franqueadora (matriz)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"matriz@raizes.com\",\n  \"senha\": \"Teste@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.environment.set(\"tokenMatriz\", pm.response.json().token);"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01 · Autenticação",
+      "description": "Login válido e inválido.",
+      "item": [
+        {
+          "name": "CT-API-02 · Login com credenciais válidas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@teste.com\",\n  \"senha\": \"Teste@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Retorna token e perfil CLIENTE', () => { const r = pm.response.json(); pm.expect(r.token).to.match(/^[a-f0-9]{64}$/); pm.expect(r.usuario.perfil).to.eql('CLIENTE'); });",
+                  "pm.test('Não devolve senha nem hash', () => pm.expect(pm.response.text()).to.not.match(/hash|senha|sal/i));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-03 · Login com senha inválida",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@teste.com\",\n  \"senha\": \"123errada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Mensagem: \\\"E-mail ou senha incorretos.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"E-mail ou senha incorretos.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-04 · Login com e-mail inexistente (mesma mensagem – evita enumeração)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"naoexiste@teste.com\",\n  \"senha\": \"qualquer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Mensagem: \\\"E-mail ou senha incorretos.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"E-mail ou senha incorretos.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-05 · Login sem informar senha",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ana@teste.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Mensagem: \\\"Informe e-mail e senha.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Informe e-mail e senha.\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 · Cardápio por unidade (RF01, RF02)",
+      "description": "Cada unidade exibe somente o que pode vender.",
+      "item": [
+        {
+          "name": "CT-API-06 · Listar unidades (RF01)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/unidades"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Tempo de resposta < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "pm.test('Retorna 3 unidades', () => pm.expect(pm.response.json()).to.have.lengthOf(3));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-07 · CA01 – Cardápio Recife (cozinha completa, novembro)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Data-Simulada",
+                "value": "2026-11-24"
+              }
+            ],
+            "url": "{{baseUrl}}/api/unidades/u1/cardapio"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Tempo de resposta < 2000 ms\", () => pm.expect(pm.response.responseTime).to.be.below(2000));",
+                  "const ids = pm.response.json().itens.map(i => i.id);",
+                  "pm.test('Exibe cuscuz e café da manhã completo', () => pm.expect(ids).to.include.members(['p2','p7']));",
+                  "pm.test('Não exibe produtos juninos em novembro', () => pm.expect(ids).to.not.include.members(['p6']) && pm.expect(ids).to.not.include('p8'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-08 · CA02 – Cardápio Caruaru (cozinha reduzida)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Data-Simulada",
+                "value": "2026-11-24"
+              }
+            ],
+            "url": "{{baseUrl}}/api/unidades/u2/cardapio"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const ids = pm.response.json().itens.map(i => i.id);",
+                  "pm.test('Não exibe produtos que exigem cozinha completa', () => { pm.expect(ids).to.not.include('p2'); pm.expect(ids).to.not.include('p7'); });",
+                  "pm.test('Não exibe produto sem estoque (bolo de macaxeira)', () => pm.expect(ids).to.not.include('p3'));",
+                  "pm.test('Exibe tapioca', () => pm.expect(ids).to.include('p1'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-09 · Preço regional em São Paulo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Data-Simulada",
+                "value": "2026-11-24"
+              }
+            ],
+            "url": "{{baseUrl}}/api/unidades/u3/cardapio"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Tapioca custa R$ 14,00 em SP', () => pm.expect(pm.response.json().itens.find(i => i.id === 'p1').preco).to.eql(14));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-10 · Cardápio em junho exibe produtos juninos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Data-Simulada",
+                "value": "2026-06-15"
+              }
+            ],
+            "url": "{{baseUrl}}/api/unidades/u1/cardapio"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Exibe canjica e pamonha em junho', () => pm.expect(pm.response.json().itens.map(i => i.id)).to.include.members(['p6','p8']));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-11 · Unidade inexistente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/unidades/u999/cardapio"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 404\", () => pm.response.to.have.status(404));",
+                  "pm.test(\"Mensagem: \\\"Unidade não encontrada.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Unidade não encontrada.\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 · Criação de pedido (RF02, RF03, RF04)",
+      "description": "Validações de entrada, positivas e negativas.",
+      "item": [
+        {
+          "name": "CT-API-12 · CA02 – Cuscuz no quiosque de Caruaru (forçado pela API)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Data-Simulada",
+                "value": "2026-11-24"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"u2\",\n  \"itens\": [\n    {\n      \"produtoId\": \"p2\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"Mensagem: \\\"Produto indisponível nesta unidade\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Produto indisponível nesta unidade\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-13 · CA03 – Canjica junina em novembro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Data-Simulada",
+                "value": "2026-11-24"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"u1\",\n  \"itens\": [\n    {\n      \"produtoId\": \"p6\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"Mensagem: \\\"Produto fora de temporada\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Produto fora de temporada\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-14 · CA15 – Pedido sem itens",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"u1\",\n  \"itens\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Mensagem: \\\"Adicione pelo menos um item ao pedido.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Adicione pelo menos um item ao pedido.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-15 · Quantidade inválida (0)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"u1\",\n  \"itens\": [\n    {\n      \"produtoId\": \"p1\",\n      \"quantidade\": 0\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Mensagem: \\\"Quantidade inválida. Informe de 1 a 20 unidades por item.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Quantidade inválida. Informe de 1 a 20 unidades por item.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-16 · Produto sem estoque (bolo em Caruaru)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Data-Simulada",
+                "value": "2026-11-24"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"u2\",\n  \"itens\": [\n    {\n      \"produtoId\": \"p3\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"Mensagem: \\\"Estoque insuficiente para este produto\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Estoque insuficiente para este produto\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-17 · CA04 – Pedido com 3 tapiocas em Recife (total R$ 36,00)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Data-Simulada",
+                "value": "2026-11-24"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"u1\",\n  \"itens\": [\n    {\n      \"produtoId\": \"p1\",\n      \"quantidade\": 3\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const p = pm.response.json(); pm.environment.set(\"pedidoRecife\", p.id);",
+                  "pm.test(\"Tempo de resposta < 1500 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1500));",
+                  "pm.test('Total = R$ 36,00 e status AGUARDANDO_PAGAMENTO', () => { pm.expect(p.total).to.eql(36); pm.expect(p.status).to.eql('AGUARDANDO_PAGAMENTO'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-18 · CA06 – Bruno tenta resgatar 100 pontos tendo 50",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenBruno}}"
+              },
+              {
+                "key": "X-Data-Simulada",
+                "value": "2026-11-24"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"u1\",\n  \"itens\": [\n    {\n      \"produtoId\": \"p1\",\n      \"quantidade\": 2\n    }\n  ],\n  \"pontosResgate\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"Mensagem: \\\"Saldo de pontos insuficiente\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Saldo de pontos insuficiente\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-19 · Resgate de pontos sem login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Data-Simulada",
+                "value": "2026-11-24"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"u1\",\n  \"itens\": [\n    {\n      \"produtoId\": \"p1\",\n      \"quantidade\": 2\n    }\n  ],\n  \"pontosResgate\": 100\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Mensagem: \\\"Faça login para usar seus pontos.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Faça login para usar seus pontos.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-20 · CA05 – Ana resgata 200 pontos em São Paulo (pontos de outra unidade)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Data-Simulada",
+                "value": "2026-11-24"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAna}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"u3\",\n  \"itens\": [\n    {\n      \"produtoId\": \"p2\",\n      \"quantidade\": 2\n    }\n  ],\n  \"pontosResgate\": 200,\n  \"consentimentoMarketing\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const p = pm.response.json(); pm.environment.set(\"pedidoAna\", p.id);",
+                  "pm.test('Subtotal R$ 42,00 (preço regional), desconto R$ 10,00, total R$ 32,00', () => { pm.expect(p.subtotal).to.eql(42); pm.expect(p.descontoPontos).to.eql(10); pm.expect(p.total).to.eql(32); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-21 · CA12 – Consentimento registrado com data e hora (RQ06)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAna}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/me/consentimentos"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const c = pm.response.json().pop();",
+                  "pm.test('Consentimento de marketing registrado como NÃO aceito', () => { pm.expect(c.finalidade).to.eql('MARKETING'); pm.expect(c.aceito).to.eql(false); });",
+                  "pm.test('Registro possui data e hora válidas', () => pm.expect(new Date(c.dataHora).toString()).to.not.eql('Invalid Date'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04)",
+      "description": "Integração com o serviço de pagamento simulado.",
+      "item": [
+        {
+          "name": "CT-API-22 · CA07 – Pagamento aprovado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoRecife}}/pagamento",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cartao\": \"TESTE-APROVADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Tempo de resposta < 1500 ms\", () => pm.expect(pm.response.responseTime).to.be.below(1500));",
+                  "const p = pm.response.json(); pm.environment.set('transacaoRecife', p.transacaoId);",
+                  "pm.test('Status PAGO com transação registrada', () => { pm.expect(p.status).to.eql('PAGO'); pm.expect(p.transacaoId).to.match(/^TRX-/); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-23 · CA07 – Pedido pago entra na fila da cozinha (RF07)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenGerenteU1}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/unidades/u1/cozinha"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Pedido está na fila da cozinha de Recife', () => pm.expect(pm.response.json().map(p => p.id)).to.include(pm.environment.get('pedidoRecife')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-24 · CA10 – Notificação de pagamento duplicada é ignorada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Webhook-Secret",
+                "value": "{{webhookSecret}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pagamentos/webhook",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transacaoId\": \"{{transacaoRecife}}\",\n  \"pedidoId\": \"{{pedidoRecife}}\",\n  \"status\": \"APROVADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Duplicata reconhecida', () => pm.expect(pm.response.json().duplicado).to.eql(true));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-25 · CA10 – Existe apenas 1 cobrança no serviço externo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{pagUrl}}/admin/transacoes?pedidoId={{pedidoRecife}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Exatamente 1 transação para o pedido', () => pm.expect(pm.response.json()).to.have.lengthOf(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-26 · Pagar novamente um pedido já pago",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoRecife}}/pagamento",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cartao\": \"TESTE-APROVADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"Mensagem: \\\"Este pedido não está aguardando pagamento.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Este pedido não está aguardando pagamento.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-27 · CA05 – Pagamento do pedido da Ana com pontos",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoAna}}/pagamento",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cartao\": \"TESTE-APROVADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Pago e gerou 32 pontos', () => { const p = pm.response.json(); pm.expect(p.status).to.eql('PAGO'); pm.expect(p.pontosGanhos).to.eql(32); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-28 · CA05 – Saldo de pontos atualizado (300 − 200 + 32 = 132)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAna}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Saldo = 132 pontos', () => pm.expect(pm.response.json().pontos).to.eql(132));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preparação – pedido para cartão recusado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Data-Simulada",
+                "value": "2026-11-24"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"u1\",\n  \"itens\": [\n    {\n      \"produtoId\": \"p5\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const p = pm.response.json(); pm.environment.set(\"pedidoRecusado\", p.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-29 · CA08 – Pagamento negado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoRecusado}}/pagamento",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cartao\": \"TESTE-NEGADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 402\", () => pm.response.to.have.status(402));",
+                  "pm.test(\"Mensagem: \\\"Pagamento não autorizado.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Pagamento não autorizado.\"));",
+                  "pm.test('Pedido CANCELADO', () => pm.expect(pm.response.json().pedido.status).to.eql('CANCELADO'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-30 · CA08 – Pedido recusado NÃO vai para a cozinha",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenGerenteU1}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/unidades/u1/cozinha"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Pedido recusado ausente da fila', () => pm.expect(pm.response.json().map(p => p.id)).to.not.include(pm.environment.get('pedidoRecusado')));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preparação – colocar serviço de pagamento FORA DO AR",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{pagUrl}}/admin/modo",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modo\": \"fora_do_ar\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preparação – pedido durante a falha",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Data-Simulada",
+                "value": "2026-11-24"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"u1\",\n  \"itens\": [\n    {\n      \"produtoId\": \"p4\",\n      \"quantidade\": 2\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const p = pm.response.json(); pm.environment.set(\"pedidoFalha\", p.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-31 · CA09 – Serviço de pagamento fora do ar",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoFalha}}/pagamento",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cartao\": \"TESTE-APROVADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Mensagem: \\\"Não foi possível processar o pagamento. Nenhum valor foi cobrado.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Não foi possível processar o pagamento. Nenhum valor foi cobrado.\"));",
+                  "pm.test('Pedido NÃO fica como PAGO', () => pm.expect(pm.response.json().pedido.status).to.eql('AGUARDANDO_PAGAMENTO'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preparação – colocar serviço de pagamento LENTO (> timeout de 2 s)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{pagUrl}}/admin/modo",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modo\": \"lento\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-32 · CA09 – Timeout do serviço de pagamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoFalha}}/pagamento",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cartao\": \"TESTE-APROVADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 503\", () => pm.response.to.have.status(503));",
+                  "pm.test(\"Mensagem: \\\"Não foi possível processar o pagamento. Nenhum valor foi cobrado.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Não foi possível processar o pagamento. Nenhum valor foi cobrado.\"));",
+                  "pm.test('Sistema desiste em até ~2,5 s (não trava o cliente)', () => pm.expect(pm.response.responseTime).to.be.below(2500));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-33 · CA09 – Nenhuma cobrança registrada após as falhas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{pagUrl}}/admin/transacoes?pedidoId={{pedidoFalha}}"
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "setTimeout(() => {}, 4000);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Zero transações para o pedido', () => pm.expect(pm.response.json()).to.have.lengthOf(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preparação – restaurar serviço de pagamento",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{pagUrl}}/admin/modo",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"modo\": \"normal\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-34 · Recuperação: nova tentativa após a falha é aprovada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoFalha}}/pagamento",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cartao\": \"TESTE-APROVADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Pedido PAGO', () => pm.expect(pm.response.json().status).to.eql('PAGO'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-35 · Recuperação gerou exatamente 1 cobrança",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{pagUrl}}/admin/transacoes?pedidoId={{pedidoFalha}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Exatamente 1 transação', () => pm.expect(pm.response.json()).to.have.lengthOf(1));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-36 · Webhook sem assinatura é rejeitado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pagamentos/webhook",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"transacaoId\": \"TRX-falso\",\n  \"pedidoId\": \"{{pedidoRecife}}\",\n  \"status\": \"APROVADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Mensagem: \\\"Assinatura do webhook inválida.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Assinatura do webhook inválida.\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08)",
+      "description": "",
+      "item": [
+        {
+          "name": "CT-API-37 · CA13 – Gerente de Caruaru tenta cancelar pedido de Recife",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenGerenteU2}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoRecife}}/cancelar",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"Tentativa indevida\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Mensagem: \\\"Acesso negado.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Acesso negado.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-38 · CA13 – Gerente de Caruaru tenta ver a cozinha de Recife",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenGerenteU2}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/unidades/u1/cozinha"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 403\", () => pm.response.to.have.status(403));",
+                  "pm.test(\"Mensagem: \\\"Acesso negado.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Acesso negado.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-39 · Acesso à cozinha sem autenticação",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/unidades/u1/cozinha"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 401\", () => pm.response.to.have.status(401));",
+                  "pm.test(\"Mensagem: \\\"Autenticação necessária.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Autenticação necessária.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-40 · Cliente tenta acessar a auditoria",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAna}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auditoria"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-41 · Loja avança status: PAGO → EM_PREPARO",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenGerenteU1}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoRecife}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"EM_PREPARO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Status EM_PREPARO', () => pm.expect(pm.response.json().status).to.eql('EM_PREPARO'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-42 · Transição inválida: EM_PREPARO → RETIRADO",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenGerenteU1}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoRecife}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RETIRADO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 409\", () => pm.response.to.have.status(409));",
+                  "pm.test(\"Mensagem: \\\"Transição de status inválida.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Transição de status inválida.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Preparação – pedido para desconto manual",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Data-Simulada",
+                "value": "2026-11-24"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"u1\",\n  \"itens\": [\n    {\n      \"produtoId\": \"p7\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 201\", () => pm.response.to.have.status(201));",
+                  "const p = pm.response.json(); pm.environment.set(\"pedidoDesconto\", p.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-43 · CA14 – Gerente aplica desconto de R$ 5,00",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenGerenteU1}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoDesconto}}/desconto",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"valor\": 5,\n  \"motivo\": \"Cliente aguardou além do previsto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Total R$ 32,00 → R$ 27,00', () => pm.expect(pm.response.json().total).to.eql(27));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-44 · Desconto acima de 30% é bloqueado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenGerenteU1}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoDesconto}}/desconto",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"valor\": 10,\n  \"motivo\": \"Tentativa de desconto alto\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"Mensagem: \\\"Desconto acima do limite permitido (30% do subtotal)\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Desconto acima do limite permitido (30% do subtotal)\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-45 · Cancelamento sem motivo é recusado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenGerenteU1}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoRecife}}/cancelar",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Mensagem: \\\"Informe o motivo do cancelamento.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Informe o motivo do cancelamento.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-46 · CA14 – Gerente cancela pedido em preparo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenGerenteU1}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoRecife}}/cancelar",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"motivo\": \"Cliente desistiu na loja\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Pedido CANCELADO com estorno solicitado', () => { const p = pm.response.json(); pm.expect(p.status).to.eql('CANCELADO'); pm.expect(p.estornoSolicitado).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-47 · Ajuste de estoque pelo gerente",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenGerenteU1}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/unidades/u1/estoque/p1",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantidade\": 50,\n  \"motivo\": \"Contagem de inventário\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-48 · CA14 – Auditoria registra cancelamento, desconto e ajuste (RQ08)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenMatriz}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auditoria"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const a = pm.response.json(); const acoes = a.map(x => x.acao);",
+                  "pm.test('Contém CANCELAMENTO_PEDIDO, DESCONTO_MANUAL e AJUSTE_ESTOQUE', () => pm.expect(acoes).to.include.members(['CANCELAMENTO_PEDIDO','DESCONTO_MANUAL','AJUSTE_ESTOQUE']));",
+                  "pm.test('Cada registro tem usuário, data/hora e unidade', () => a.forEach(x => { pm.expect(x.usuarioId).to.be.a('string'); pm.expect(new Date(x.dataHora).toString()).to.not.eql('Invalid Date'); }));",
+                  "const canc = a.find(x => x.acao === 'CANCELAMENTO_PEDIDO');",
+                  "pm.test('Cancelamento registrado pelo gerente f1 com o motivo', () => { pm.expect(canc.usuarioId).to.eql('f1'); pm.expect(canc.motivo).to.eql('Cliente desistiu na loja'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-49 · Gerente de Caruaru só vê auditoria da própria unidade",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenGerenteU2}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auditoria"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Nenhum registro de outra unidade', () => pm.response.json().forEach(x => pm.expect(x.unidadeId).to.eql('u2')));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06 · LGPD e privacidade (RNF03, RQ06)",
+      "description": "",
+      "item": [
+        {
+          "name": "CT-API-50 · Consulta pública do pedido não expõe o cliente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/pedidos/{{pedidoAna}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Resposta sem clienteId, nome, e-mail ou telefone', () => pm.expect(pm.response.text()).to.not.match(/clienteId|ana@teste|Ana Souza|90000-0001/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-51 · Relatório consolidado da matriz é anonimizado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenMatriz}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/relatorios/vendas"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Possui dados por unidade', () => pm.expect(pm.response.json().porUnidade).to.have.lengthOf(3));",
+                  "pm.test('Não contém dados pessoais', () => pm.expect(pm.response.text()).to.not.match(/@|telefone|clienteId|Ana|Bruno/));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-52 · Gerente não acessa relatório consolidado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenGerenteU1}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/relatorios/vendas"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 403\", () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-53 · Acesso a dados pessoais pela matriz",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenMatriz}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clientes/c1?finalidade=Atendimento%20a%20reclamacao"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-54 · Acesso a dados pessoais fica auditado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenMatriz}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auditoria?acao=ACESSO_DADOS_PESSOAIS"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Registro de acesso com finalidade', () => { const r = pm.response.json(); pm.expect(r).to.have.lengthOf(1); pm.expect(r[0].finalidade).to.eql('Atendimento a reclamacao'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-55 · Direito de eliminação: Ana solicita anonimização",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenAna}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test('Confirmação', () => pm.expect(pm.response.json().mensagem).to.eql('Seus dados pessoais foram anonimizados.'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-56 · Após anonimização, os dados não são mais localizados",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tokenMatriz}}"
+              }
+            ],
+            "url": "{{baseUrl}}/api/clientes/c1"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07 · Segurança da API",
+      "description": "",
+      "item": [
+        {
+          "name": "CT-API-57 · Bloqueio após 5 tentativas de login erradas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"bruno@teste.com\",\n  \"senha\": \"errada5\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const tentar = (n) => { if (n === 0) return; pm.sendRequest({ url: pm.environment.get('baseUrl') + '/api/auth/login', method: 'POST', header: { 'Content-Type': 'application/json' }, body: { mode: 'raw', raw: JSON.stringify({ email: 'bruno@teste.com', senha: 'errada' + n }) } }, () => tentar(n - 1)); };",
+                  "tentar(4);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 423\", () => pm.response.to.have.status(423));",
+                  "pm.test(\"Mensagem: \\\"Conta bloqueada temporariamente. Tente novamente em 15 minutos.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Conta bloqueada temporariamente. Tente novamente em 15 minutos.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-58 · Conta bloqueada recusa até a senha correta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"bruno@teste.com\",\n  \"senha\": \"Teste@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 423\", () => pm.response.to.have.status(423));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-59 · Token inválido é rejeitado",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer 0000000000000000000000000000000000000000000000000000000000000000"
+              }
+            ],
+            "url": "{{baseUrl}}/api/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 401\", () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-60 · Cabeçalhos de segurança presentes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/unidades"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 200\", () => pm.response.to.have.status(200));",
+                  "['X-Content-Type-Options','X-Frame-Options','Content-Security-Policy','Referrer-Policy'].forEach(h => pm.test('Cabeçalho ' + h, () => pm.response.to.have.header(h)));",
+                  "pm.test('Não expõe X-Powered-By', () => pm.response.to.not.have.header('X-Powered-By'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-61 · JSON malformado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"unidadeId\": \"u1\", itens: ",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 400\", () => pm.response.to.have.status(400));",
+                  "pm.test(\"Mensagem: \\\"JSON inválido.\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"JSON inválido.\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "CT-API-62 · Tentativa de injeção no ID do produto",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/pedidos",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"unidadeId\": \"u1\",\n  \"itens\": [\n    {\n      \"produtoId\": \"p1' OR '1'='1\",\n      \"quantidade\": 1\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status HTTP 422\", () => pm.response.to.have.status(422));",
+                  "pm.test(\"Mensagem: \\\"Produto indisponível nesta unidade\\\"\", () => pm.expect(pm.response.json().erro).to.eql(\"Produto indisponível nesta unidade\"));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

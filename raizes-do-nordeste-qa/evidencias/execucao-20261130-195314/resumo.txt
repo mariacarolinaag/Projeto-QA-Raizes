@@ -1,0 +1,4 @@
+Execucao 20261130-195314 (codigo de saida 0 = o comando terminou sem erro) 
+Jest: codigo 0 
+Newman: codigo 0 
+Selenium: codigo 1 

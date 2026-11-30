@@ -1,0 +1,141 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.0",
+	"@generated": "seg., 30 nov. 2026 20:02:20",
+	"created": "2026-11-30T23:02:20.274079200Z",
+	"insights":[
+		{
+			"level": "Informações",
+			"reason": "Informativo",
+			"site": "http://127.0.0.1:3000",
+			"key": "insight.code.2xx",
+			"description": "Percentage of responses with status code 2xx",
+			"statistic": "3"
+		},
+		{
+			"level": "Informações",
+			"reason": "Informativo",
+			"site": "http://127.0.0.1:3000",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "96"
+		},
+		{
+			"level": "Informações",
+			"reason": "Informativo",
+			"site": "http://127.0.0.1:3000",
+			"key": "insight.endpoint.ctype.application/javascript",
+			"description": "Percentage of endpoints with content type application/javascript",
+			"statistic": "5"
+		},
+		{
+			"level": "Informações",
+			"reason": "Informativo",
+			"site": "http://127.0.0.1:3000",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "73"
+		},
+		{
+			"level": "Informações",
+			"reason": "Informativo",
+			"site": "http://127.0.0.1:3000",
+			"key": "insight.endpoint.ctype.text/css",
+			"description": "Percentage of endpoints with content type text/css",
+			"statistic": "5"
+		},
+		{
+			"level": "Informações",
+			"reason": "Informativo",
+			"site": "http://127.0.0.1:3000",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "5"
+		},
+		{
+			"level": "Informações",
+			"reason": "Informativo",
+			"site": "http://127.0.0.1:3000",
+			"key": "insight.endpoint.ctype.text/plain",
+			"description": "Percentage of endpoints with content type text/plain",
+			"statistic": "10"
+		},
+		{
+			"level": "Informações",
+			"reason": "Informativo",
+			"site": "http://127.0.0.1:3000",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "89"
+		},
+		{
+			"level": "Informações",
+			"reason": "Informativo",
+			"site": "http://127.0.0.1:3000",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "10"
+		},
+		{
+			"level": "Informações",
+			"reason": "Informativo",
+			"site": "http://127.0.0.1:3000",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "19"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://127.0.0.1:3000",
+			"@host": "127.0.0.1",
+			"@port": "3000",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "10109",
+					"alertRef": "10109",
+					"alert": "Modern Web Application",
+					"name": "Modern Web Application",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informativo (M\u00E9dio)",
+					"desc": "<p>The application appears to be a modern web application. If you need to explore it automatically then the Client Spider may well be more effective than the standard one.</p>",
+					"instances":[ 
+						{
+							"id": "0",
+							"uri": "http://127.0.0.1:3000",
+							"nodeName": "http:\/\/127.0.0.1:3000",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<script src=\"app.js\"></script>",
+							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
+						},
+						{
+							"id": "2",
+							"uri": "http://127.0.0.1:3000/",
+							"nodeName": "http:\/\/127.0.0.1:3000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "<script src=\"app.js\"></script>",
+							"otherinfo": "No links have been found while there are scripts, which is an indication that this is a modern web application."
+						}
+					],
+					"count": "2",
+					"systemic": false,
+					"solution": "<p>This is an informational alert and so no changes are required.</p>",
+					"otherinfo": "<p>No links have been found while there are scripts, which is an indication that this is a modern web application.</p>",
+					"reference": "",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "16"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

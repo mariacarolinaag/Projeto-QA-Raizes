@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="Raízes do Nordeste – Testes de API, Integração e Sistema" tests="75" time="3.474">
+  <testsuite name="00 · Preparação do ambiente / Reiniciar dados da API" id="a98bf254-fa03-42b6-8252-a3b945d9b29a" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.034">
+    <testcase name="Status HTTP 204" time="0.034" classname="00PreparacaoDoAmbienteReiniciarDadosDaApi"/>
+  </testsuite>
+  <testsuite name="00 · Preparação do ambiente / Reiniciar serviço de pagamento simulado" id="aa504874-eee0-40be-8891-8295988b9c69" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="Status HTTP 204" time="0.005" classname="00PreparacaoDoAmbienteReiniciarServicoDePagamentoSimulado"/>
+  </testsuite>
+  <testsuite name="00 · Preparação do ambiente / CT-API-01 · Saúde da API e do serviço de pagamento (RQ08)" id="00f58634-81b9-477e-a1c2-b7194c954da7" timestamp="2026-11-30T22:54:13.843Z" tests="4" failures="0" errors="0" time="0.011">
+    <testcase name="Status HTTP 200" time="0.011" classname="00PreparacaoDoAmbienteCtApi01SaudeDaApiEDoServicoDePagamentoRq08"/>
+    <testcase name="Tempo de resposta &lt; 1000 ms" time="0.011" classname="00PreparacaoDoAmbienteCtApi01SaudeDaApiEDoServicoDePagamentoRq08"/>
+    <testcase name="API e pagamento operacionais" time="0.011" classname="00PreparacaoDoAmbienteCtApi01SaudeDaApiEDoServicoDePagamentoRq08"/>
+    <testcase name="Resposta possui ID de rastreio (X-Request-Id)" time="0.011" classname="00PreparacaoDoAmbienteCtApi01SaudeDaApiEDoServicoDePagamentoRq08"/>
+  </testsuite>
+  <testsuite name="00 · Preparação do ambiente / Login – cliente Ana (300 pontos)" id="f6a6559c-3fa4-420b-8925-45908e822a15" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.104">
+    <testcase name="Status HTTP 200" time="0.104" classname="00PreparacaoDoAmbienteLoginClienteAna300Pontos"/>
+  </testsuite>
+  <testsuite name="00 · Preparação do ambiente / Login – cliente Bruno (50 pontos)" id="09b919bf-46f5-49e0-8784-d53554a2d043" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.072">
+    <testcase name="Status HTTP 200" time="0.072" classname="00PreparacaoDoAmbienteLoginClienteBruno50Pontos"/>
+  </testsuite>
+  <testsuite name="00 · Preparação do ambiente / Login – gerente Recife (u1)" id="7856ab18-a9e7-4da5-a504-e0248d326f4d" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.083">
+    <testcase name="Status HTTP 200" time="0.083" classname="00PreparacaoDoAmbienteLoginGerenteRecifeU1"/>
+  </testsuite>
+  <testsuite name="00 · Preparação do ambiente / Login – gerente Caruaru (u2)" id="d2bf28f7-61eb-49d5-886f-4a56e7a3063a" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.085">
+    <testcase name="Status HTTP 200" time="0.085" classname="00PreparacaoDoAmbienteLoginGerenteCaruaruU2"/>
+  </testsuite>
+  <testsuite name="00 · Preparação do ambiente / Login – franqueadora (matriz)" id="635b5925-fb97-4150-9cb2-66c39d112904" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.077">
+    <testcase name="Status HTTP 200" time="0.077" classname="00PreparacaoDoAmbienteLoginFranqueadoraMatriz"/>
+  </testsuite>
+  <testsuite name="01 · Autenticação / CT-API-02 · Login com credenciais válidas" id="291e2ee2-bf5d-422c-8c7e-f24b8cc59e5f" timestamp="2026-11-30T22:54:13.843Z" tests="3" failures="0" errors="0" time="0.114">
+    <testcase name="Status HTTP 200" time="0.114" classname="01AutenticacaoCtApi02LoginComCredenciaisValidas"/>
+    <testcase name="Retorna token e perfil CLIENTE" time="0.114" classname="01AutenticacaoCtApi02LoginComCredenciaisValidas"/>
+    <testcase name="Não devolve senha nem hash" time="0.114" classname="01AutenticacaoCtApi02LoginComCredenciaisValidas"/>
+  </testsuite>
+  <testsuite name="01 · Autenticação / CT-API-03 · Login com senha inválida" id="65615aca-495e-4108-a931-897ec4a5274f" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.071">
+    <testcase name="Status HTTP 401" time="0.071" classname="01AutenticacaoCtApi03LoginComSenhaInvalida"/>
+    <testcase name="Mensagem: &quot;E-mail ou senha incorretos.&quot;" time="0.071" classname="01AutenticacaoCtApi03LoginComSenhaInvalida"/>
+  </testsuite>
+  <testsuite name="01 · Autenticação / CT-API-04 · Login com e-mail inexistente (mesma mensagem – evita enumeração)" id="bb612010-74c3-4f9c-a91b-6470b52a2d73" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 401" time="0.004" classname="01AutenticacaoCtApi04LoginComEMailInexistenteMesmaMensagemEvitaEnumeracao"/>
+    <testcase name="Mensagem: &quot;E-mail ou senha incorretos.&quot;" time="0.004" classname="01AutenticacaoCtApi04LoginComEMailInexistenteMesmaMensagemEvitaEnumeracao"/>
+  </testsuite>
+  <testsuite name="01 · Autenticação / CT-API-05 · Login sem informar senha" id="ee30f069-9bfa-4851-bf79-44f3ed4e98e0" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 400" time="0.003" classname="01AutenticacaoCtApi05LoginSemInformarSenha"/>
+    <testcase name="Mensagem: &quot;Informe e-mail e senha.&quot;" time="0.003" classname="01AutenticacaoCtApi05LoginSemInformarSenha"/>
+  </testsuite>
+  <testsuite name="02 · Cardápio por unidade (RF01, RF02) / CT-API-06 · Listar unidades (RF01)" id="cb217624-2437-482b-8502-1c6b6ed9fc19" timestamp="2026-11-30T22:54:13.843Z" tests="3" failures="0" errors="0" time="0.005">
+    <testcase name="Status HTTP 200" time="0.005" classname="02CardapioPorUnidadeRf01Rf02CtApi06ListarUnidadesRf01"/>
+    <testcase name="Tempo de resposta &lt; 2000 ms" time="0.005" classname="02CardapioPorUnidadeRf01Rf02CtApi06ListarUnidadesRf01"/>
+    <testcase name="Retorna 3 unidades" time="0.005" classname="02CardapioPorUnidadeRf01Rf02CtApi06ListarUnidadesRf01"/>
+  </testsuite>
+  <testsuite name="02 · Cardápio por unidade (RF01, RF02) / CT-API-07 · CA01 – Cardápio Recife (cozinha completa, novembro)" id="0c1e9f1a-36c7-4aac-96a6-93176655ab9f" timestamp="2026-11-30T22:54:13.843Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="02CardapioPorUnidadeRf01Rf02CtApi07Ca01CardapioRecifeCozinhaCompletaNovembro"/>
+    <testcase name="Tempo de resposta &lt; 2000 ms" time="0.004" classname="02CardapioPorUnidadeRf01Rf02CtApi07Ca01CardapioRecifeCozinhaCompletaNovembro"/>
+    <testcase name="Exibe cuscuz e café da manhã completo" time="0.004" classname="02CardapioPorUnidadeRf01Rf02CtApi07Ca01CardapioRecifeCozinhaCompletaNovembro"/>
+    <testcase name="Não exibe produtos juninos em novembro" time="0.004" classname="02CardapioPorUnidadeRf01Rf02CtApi07Ca01CardapioRecifeCozinhaCompletaNovembro"/>
+  </testsuite>
+  <testsuite name="02 · Cardápio por unidade (RF01, RF02) / CT-API-08 · CA02 – Cardápio Caruaru (cozinha reduzida)" id="ab7a7949-0218-47c3-8d10-7b3ed2c975a1" timestamp="2026-11-30T22:54:13.843Z" tests="4" failures="0" errors="0" time="0.005">
+    <testcase name="Status HTTP 200" time="0.005" classname="02CardapioPorUnidadeRf01Rf02CtApi08Ca02CardapioCaruaruCozinhaReduzida"/>
+    <testcase name="Não exibe produtos que exigem cozinha completa" time="0.005" classname="02CardapioPorUnidadeRf01Rf02CtApi08Ca02CardapioCaruaruCozinhaReduzida"/>
+    <testcase name="Não exibe produto sem estoque (bolo de macaxeira)" time="0.005" classname="02CardapioPorUnidadeRf01Rf02CtApi08Ca02CardapioCaruaruCozinhaReduzida"/>
+    <testcase name="Exibe tapioca" time="0.005" classname="02CardapioPorUnidadeRf01Rf02CtApi08Ca02CardapioCaruaruCozinhaReduzida"/>
+  </testsuite>
+  <testsuite name="02 · Cardápio por unidade (RF01, RF02) / CT-API-09 · Preço regional em São Paulo" id="eeb1be9f-dfbd-45b9-8932-f9baba452bf4" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="02CardapioPorUnidadeRf01Rf02CtApi09PrecoRegionalEmSaoPaulo"/>
+    <testcase name="Tapioca custa R$ 14,00 em SP" time="0.004" classname="02CardapioPorUnidadeRf01Rf02CtApi09PrecoRegionalEmSaoPaulo"/>
+  </testsuite>
+  <testsuite name="02 · Cardápio por unidade (RF01, RF02) / CT-API-10 · Cardápio em junho exibe produtos juninos" id="e13a465c-df98-47e7-a61a-da7590ddaa49" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="02CardapioPorUnidadeRf01Rf02CtApi10CardapioEmJunhoExibeProdutosJuninos"/>
+    <testcase name="Exibe canjica e pamonha em junho" time="0.004" classname="02CardapioPorUnidadeRf01Rf02CtApi10CardapioEmJunhoExibeProdutosJuninos"/>
+  </testsuite>
+  <testsuite name="02 · Cardápio por unidade (RF01, RF02) / CT-API-11 · Unidade inexistente" id="8c57aee4-99ab-4b43-9363-c0d8a36df7c0" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 404" time="0.004" classname="02CardapioPorUnidadeRf01Rf02CtApi11UnidadeInexistente"/>
+    <testcase name="Mensagem: &quot;Unidade não encontrada.&quot;" time="0.004" classname="02CardapioPorUnidadeRf01Rf02CtApi11UnidadeInexistente"/>
+  </testsuite>
+  <testsuite name="03 · Criação de pedido (RF02, RF03, RF04) / CT-API-12 · CA02 – Cuscuz no quiosque de Caruaru (forçado pela API)" id="67e3bdff-cd23-437a-8f5a-ea519e592e32" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Status HTTP 422" time="0.005" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi12Ca02CuscuzNoQuiosqueDeCaruaruForcadoPelaApi"/>
+    <testcase name="Mensagem: &quot;Produto indisponível nesta unidade&quot;" time="0.005" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi12Ca02CuscuzNoQuiosqueDeCaruaruForcadoPelaApi"/>
+  </testsuite>
+  <testsuite name="03 · Criação de pedido (RF02, RF03, RF04) / CT-API-13 · CA03 – Canjica junina em novembro" id="082140b6-79e4-43a0-b012-40446b732137" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 422" time="0.003" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi13Ca03CanjicaJuninaEmNovembro"/>
+    <testcase name="Mensagem: &quot;Produto fora de temporada&quot;" time="0.003" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi13Ca03CanjicaJuninaEmNovembro"/>
+  </testsuite>
+  <testsuite name="03 · Criação de pedido (RF02, RF03, RF04) / CT-API-14 · CA15 – Pedido sem itens" id="171d3ca1-4397-4ecc-87c1-b7a8a6861433" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 400" time="0.003" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi14Ca15PedidoSemItens"/>
+    <testcase name="Mensagem: &quot;Adicione pelo menos um item ao pedido.&quot;" time="0.003" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi14Ca15PedidoSemItens"/>
+  </testsuite>
+  <testsuite name="03 · Criação de pedido (RF02, RF03, RF04) / CT-API-15 · Quantidade inválida (0)" id="4674c157-2742-4986-8b73-ff71125db32f" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 400" time="0.003" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi15QuantidadeInvalida0"/>
+    <testcase name="Mensagem: &quot;Quantidade inválida. Informe de 1 a 20 unidades por item.&quot;" time="0.003" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi15QuantidadeInvalida0"/>
+  </testsuite>
+  <testsuite name="03 · Criação de pedido (RF02, RF03, RF04) / CT-API-16 · Produto sem estoque (bolo em Caruaru)" id="2264b15d-b567-450c-b5da-aabfad3f1196" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 422" time="0.003" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi16ProdutoSemEstoqueBoloEmCaruaru"/>
+    <testcase name="Mensagem: &quot;Estoque insuficiente para este produto&quot;" time="0.003" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi16ProdutoSemEstoqueBoloEmCaruaru"/>
+  </testsuite>
+  <testsuite name="03 · Criação de pedido (RF02, RF03, RF04) / CT-API-17 · CA04 – Pedido com 3 tapiocas em Recife (total R$ 36,00)" id="61faf29a-aebe-4ae4-bd8d-977e0241841d" timestamp="2026-11-30T22:54:13.843Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 201" time="0.004" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi17Ca04PedidoCom3TapiocasEmRecifeTotalR3600"/>
+    <testcase name="Tempo de resposta &lt; 1500 ms" time="0.004" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi17Ca04PedidoCom3TapiocasEmRecifeTotalR3600"/>
+    <testcase name="Total = R$ 36,00 e status AGUARDANDO_PAGAMENTO" time="0.004" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi17Ca04PedidoCom3TapiocasEmRecifeTotalR3600"/>
+  </testsuite>
+  <testsuite name="03 · Criação de pedido (RF02, RF03, RF04) / CT-API-18 · CA06 – Bruno tenta resgatar 100 pontos tendo 50" id="b76db471-54e5-46f1-b25d-8e080971b436" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 422" time="0.003" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi18Ca06BrunoTentaResgatar100PontosTendo50"/>
+    <testcase name="Mensagem: &quot;Saldo de pontos insuficiente&quot;" time="0.003" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi18Ca06BrunoTentaResgatar100PontosTendo50"/>
+  </testsuite>
+  <testsuite name="03 · Criação de pedido (RF02, RF03, RF04) / CT-API-19 · Resgate de pontos sem login" id="e0275dde-822e-4b1e-85e8-8dc2a300ea6e" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 401" time="0.003" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi19ResgateDePontosSemLogin"/>
+    <testcase name="Mensagem: &quot;Faça login para usar seus pontos.&quot;" time="0.003" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi19ResgateDePontosSemLogin"/>
+  </testsuite>
+  <testsuite name="03 · Criação de pedido (RF02, RF03, RF04) / CT-API-20 · CA05 – Ana resgata 200 pontos em São Paulo (pontos de outra unidade)" id="95e631b2-fe9f-4d9b-a1bf-98ca8ce364ae" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 201" time="0.004" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi20Ca05AnaResgata200PontosEmSaoPauloPontosDeOutraUnidade"/>
+    <testcase name="Subtotal R$ 42,00 (preço regional), desconto R$ 10,00, total R$ 32,00" time="0.004" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi20Ca05AnaResgata200PontosEmSaoPauloPontosDeOutraUnidade"/>
+  </testsuite>
+  <testsuite name="03 · Criação de pedido (RF02, RF03, RF04) / CT-API-21 · CA12 – Consentimento registrado com data e hora (RQ06)" id="1710ca56-db9b-499a-92dc-05d593879f9c" timestamp="2026-11-30T22:54:13.843Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi21Ca12ConsentimentoRegistradoComDataEHoraRq06"/>
+    <testcase name="Consentimento de marketing registrado como NÃO aceito" time="0.004" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi21Ca12ConsentimentoRegistradoComDataEHoraRq06"/>
+    <testcase name="Registro possui data e hora válidas" time="0.004" classname="03CriacaoDePedidoRf02Rf03Rf04CtApi21Ca12ConsentimentoRegistradoComDataEHoraRq06"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-22 · CA07 – Pagamento aprovado" id="4ab55620-accc-40e1-a7a6-62a0ecd515f2" timestamp="2026-11-30T22:54:13.843Z" tests="3" failures="0" errors="0" time="0.012">
+    <testcase name="Status HTTP 200" time="0.012" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi22Ca07PagamentoAprovado"/>
+    <testcase name="Tempo de resposta &lt; 1500 ms" time="0.012" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi22Ca07PagamentoAprovado"/>
+    <testcase name="Status PAGO com transação registrada" time="0.012" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi22Ca07PagamentoAprovado"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-23 · CA07 – Pedido pago entra na fila da cozinha (RF07)" id="2826a5e1-a9a8-4df1-9b29-36fe7a68ece0" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi23Ca07PedidoPagoEntraNaFilaDaCozinhaRf07"/>
+    <testcase name="Pedido está na fila da cozinha de Recife" time="0.004" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi23Ca07PedidoPagoEntraNaFilaDaCozinhaRf07"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-24 · CA10 – Notificação de pagamento duplicada é ignorada" id="d3c72f83-b6ac-4454-9a39-d47d4353f1db" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 200" time="0.003" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi24Ca10NotificacaoDePagamentoDuplicadaEIgnorada"/>
+    <testcase name="Duplicata reconhecida" time="0.003" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi24Ca10NotificacaoDePagamentoDuplicadaEIgnorada"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-25 · CA10 – Existe apenas 1 cobrança no serviço externo" id="a30223b0-fbe9-446b-ad2d-b9288fe5d461" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi25Ca10ExisteApenas1CobrancaNoServicoExterno"/>
+    <testcase name="Exatamente 1 transação para o pedido" time="0.004" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi25Ca10ExisteApenas1CobrancaNoServicoExterno"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-26 · Pagar novamente um pedido já pago" id="07c460dc-9799-423a-b442-173834b06a5a" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Status HTTP 409" time="0.002" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi26PagarNovamenteUmPedidoJaPago"/>
+    <testcase name="Mensagem: &quot;Este pedido não está aguardando pagamento.&quot;" time="0.002" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi26PagarNovamenteUmPedidoJaPago"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-27 · CA05 – Pagamento do pedido da Ana com pontos" id="6181fe3b-22f1-4aa6-80e9-a80d12eb5152" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Status HTTP 200" time="0.006" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi27Ca05PagamentoDoPedidoDaAnaComPontos"/>
+    <testcase name="Pago e gerou 32 pontos" time="0.006" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi27Ca05PagamentoDoPedidoDaAnaComPontos"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-28 · CA05 – Saldo de pontos atualizado (300 − 200 + 32 = 132)" id="a8cd5682-2586-46dd-9544-d62f38bf008d" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi28Ca05SaldoDePontosAtualizado30020032132"/>
+    <testcase name="Saldo = 132 pontos" time="0.004" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi28Ca05SaldoDePontosAtualizado30020032132"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / Preparação – pedido para cartão recusado" id="e3b0c03e-09c9-4617-ab91-26d86949c283" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 201" time="0.004" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04PreparacaoPedidoParaCartaoRecusado"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-29 · CA08 – Pagamento negado" id="266bdfbc-5532-4fb1-a393-ea673800f101" timestamp="2026-11-30T22:54:13.843Z" tests="3" failures="0" errors="0" time="0.006">
+    <testcase name="Status HTTP 402" time="0.006" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi29Ca08PagamentoNegado"/>
+    <testcase name="Mensagem: &quot;Pagamento não autorizado.&quot;" time="0.006" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi29Ca08PagamentoNegado"/>
+    <testcase name="Pedido CANCELADO" time="0.006" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi29Ca08PagamentoNegado"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-30 · CA08 – Pedido recusado NÃO vai para a cozinha" id="15b71df6-ddd7-4200-a512-baff67ba3a11" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 200" time="0.003" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi30Ca08PedidoRecusadoNaoVaiParaACozinha"/>
+    <testcase name="Pedido recusado ausente da fila" time="0.003" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi30Ca08PedidoRecusadoNaoVaiParaACozinha"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / Preparação – colocar serviço de pagamento FORA DO AR" id="616a94eb-a722-486d-a491-69b2aade3db9" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 200" time="0.003" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04PreparacaoColocarServicoDePagamentoForaDoAr"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / Preparação – pedido durante a falha" id="e41ce70a-83b1-4746-b222-01a6a7d30b62" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 201" time="0.003" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04PreparacaoPedidoDuranteAFalha"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-31 · CA09 – Serviço de pagamento fora do ar" id="41e036bb-5bc9-478b-954b-f7039703097f" timestamp="2026-11-30T22:54:13.843Z" tests="3" failures="0" errors="0" time="0.006">
+    <testcase name="Status HTTP 503" time="0.006" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi31Ca09ServicoDePagamentoForaDoAr"/>
+    <testcase name="Mensagem: &quot;Não foi possível processar o pagamento. Nenhum valor foi cobrado.&quot;" time="0.006" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi31Ca09ServicoDePagamentoForaDoAr"/>
+    <testcase name="Pedido NÃO fica como PAGO" time="0.006" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi31Ca09ServicoDePagamentoForaDoAr"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / Preparação – colocar serviço de pagamento LENTO (> timeout de 2 s)" id="fab7e274-e92a-4c24-9165-aa367d0f3735" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="Status HTTP 200" time="0.002" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04PreparacaoColocarServicoDePagamentoLentoTimeoutDe2S"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-32 · CA09 – Timeout do serviço de pagamento" id="442a4288-1104-44fa-8f79-1095779b894f" timestamp="2026-11-30T22:54:13.843Z" tests="3" failures="0" errors="0" time="2.011">
+    <testcase name="Status HTTP 503" time="2.011" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi32Ca09TimeoutDoServicoDePagamento"/>
+    <testcase name="Mensagem: &quot;Não foi possível processar o pagamento. Nenhum valor foi cobrado.&quot;" time="2.011" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi32Ca09TimeoutDoServicoDePagamento"/>
+    <testcase name="Sistema desiste em até ~2,5 s (não trava o cliente)" time="2.011" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi32Ca09TimeoutDoServicoDePagamento"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-33 · CA09 – Nenhuma cobrança registrada após as falhas" id="c96d3120-0e55-4b5f-ba5a-90f86e04d50b" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.006">
+    <testcase name="Status HTTP 200" time="0.006" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi33Ca09NenhumaCobrancaRegistradaAposAsFalhas"/>
+    <testcase name="Zero transações para o pedido" time="0.006" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi33Ca09NenhumaCobrancaRegistradaAposAsFalhas"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / Preparação – restaurar serviço de pagamento" id="a9bee953-aea2-423e-b7b9-b1a42b316a9e" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04PreparacaoRestaurarServicoDePagamento"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-34 · Recuperação: nova tentativa após a falha é aprovada" id="c4d45356-65e4-440e-bcf9-18d721d7265a" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.012">
+    <testcase name="Status HTTP 200" time="0.012" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi34RecuperacaoNovaTentativaAposAFalhaEAprovada"/>
+    <testcase name="Pedido PAGO" time="0.012" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi34RecuperacaoNovaTentativaAposAFalhaEAprovada"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-35 · Recuperação gerou exatamente 1 cobrança" id="b1f8953b-3170-4845-ad36-7d4a56c305e4" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi35RecuperacaoGerouExatamente1Cobranca"/>
+    <testcase name="Exatamente 1 transação" time="0.004" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi35RecuperacaoGerouExatamente1Cobranca"/>
+  </testsuite>
+  <testsuite name="04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04) / CT-API-36 · Webhook sem assinatura é rejeitado" id="7607e910-3e7e-4b61-906f-5d2aa3cd1e76" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 401" time="0.004" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi36WebhookSemAssinaturaERejeitado"/>
+    <testcase name="Mensagem: &quot;Assinatura do webhook inválida.&quot;" time="0.004" classname="04PagamentoDesacopladoEToleranciaAFalhasRf05Rf06Rf07Rq04CtApi36WebhookSemAssinaturaERejeitado"/>
+  </testsuite>
+  <testsuite name="05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08) / CT-API-37 · CA13 – Gerente de Caruaru tenta cancelar pedido de Recife" id="482d6812-7ab2-4349-bb26-543f45cd6420" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Status HTTP 403" time="0.005" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi37Ca13GerenteDeCaruaruTentaCancelarPedidoDeRecife"/>
+    <testcase name="Mensagem: &quot;Acesso negado.&quot;" time="0.005" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi37Ca13GerenteDeCaruaruTentaCancelarPedidoDeRecife"/>
+  </testsuite>
+  <testsuite name="05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08) / CT-API-38 · CA13 – Gerente de Caruaru tenta ver a cozinha de Recife" id="06b73270-9220-48c8-b55a-9b355e58d114" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 403" time="0.003" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi38Ca13GerenteDeCaruaruTentaVerACozinhaDeRecife"/>
+    <testcase name="Mensagem: &quot;Acesso negado.&quot;" time="0.003" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi38Ca13GerenteDeCaruaruTentaVerACozinhaDeRecife"/>
+  </testsuite>
+  <testsuite name="05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08) / CT-API-39 · Acesso à cozinha sem autenticação" id="8cc9382e-ab55-4c01-a313-00cb2fcb0730" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 401" time="0.004" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi39AcessoACozinhaSemAutenticacao"/>
+    <testcase name="Mensagem: &quot;Autenticação necessária.&quot;" time="0.004" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi39AcessoACozinhaSemAutenticacao"/>
+  </testsuite>
+  <testsuite name="05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08) / CT-API-40 · Cliente tenta acessar a auditoria" id="cfc86e3b-ba7c-4bf8-ba03-a15fe44cc685" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.005">
+    <testcase name="Status HTTP 403" time="0.005" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi40ClienteTentaAcessarAAuditoria"/>
+  </testsuite>
+  <testsuite name="05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08) / CT-API-41 · Loja avança status: PAGO → EM_PREPARO" id="68e29a38-5e61-4688-9abe-0713252012ce" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Status HTTP 200" time="0.005" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi41LojaAvancaStatusPagoEmPreparo"/>
+    <testcase name="Status EM_PREPARO" time="0.005" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi41LojaAvancaStatusPagoEmPreparo"/>
+  </testsuite>
+  <testsuite name="05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08) / CT-API-42 · Transição inválida: EM_PREPARO → RETIRADO" id="dd2ac1f1-80a4-471f-b2bf-f34d32b5b9cd" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 409" time="0.004" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi42TransicaoInvalidaEmPreparoRetirado"/>
+    <testcase name="Mensagem: &quot;Transição de status inválida.&quot;" time="0.004" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi42TransicaoInvalidaEmPreparoRetirado"/>
+  </testsuite>
+  <testsuite name="05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08) / Preparação – pedido para desconto manual" id="469449f1-5c1b-4fb0-b1cc-33d34813bf52" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 201" time="0.003" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08PreparacaoPedidoParaDescontoManual"/>
+  </testsuite>
+  <testsuite name="05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08) / CT-API-43 · CA14 – Gerente aplica desconto de R$ 5,00" id="9d3ca13c-02f2-4463-9742-fd40904b79bf" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 200" time="0.003" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi43Ca14GerenteAplicaDescontoDeR500"/>
+    <testcase name="Total R$ 32,00 → R$ 27,00" time="0.003" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi43Ca14GerenteAplicaDescontoDeR500"/>
+  </testsuite>
+  <testsuite name="05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08) / CT-API-44 · Desconto acima de 30% é bloqueado" id="426a9fa8-b949-409d-a502-8a574e9dc75f" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 422" time="0.004" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi44DescontoAcimaDe30EBloqueado"/>
+    <testcase name="Mensagem: &quot;Desconto acima do limite permitido (30% do subtotal)&quot;" time="0.004" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi44DescontoAcimaDe30EBloqueado"/>
+  </testsuite>
+  <testsuite name="05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08) / CT-API-45 · Cancelamento sem motivo é recusado" id="c4ece682-3039-470c-ae27-06f599e3b59f" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 400" time="0.003" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi45CancelamentoSemMotivoERecusado"/>
+    <testcase name="Mensagem: &quot;Informe o motivo do cancelamento.&quot;" time="0.003" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi45CancelamentoSemMotivoERecusado"/>
+  </testsuite>
+  <testsuite name="05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08) / CT-API-46 · CA14 – Gerente cancela pedido em preparo" id="b20619b3-2153-43fb-8c91-158f42f8d76b" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi46Ca14GerenteCancelaPedidoEmPreparo"/>
+    <testcase name="Pedido CANCELADO com estorno solicitado" time="0.004" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi46Ca14GerenteCancelaPedidoEmPreparo"/>
+  </testsuite>
+  <testsuite name="05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08) / CT-API-47 · Ajuste de estoque pelo gerente" id="8e1e23ad-c99f-44d1-8bd6-ae598c6d6173" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi47AjusteDeEstoquePeloGerente"/>
+  </testsuite>
+  <testsuite name="05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08) / CT-API-48 · CA14 – Auditoria registra cancelamento, desconto e ajuste (RQ08)" id="9eb9ae2e-a56d-424b-a5ed-183367b4ce7b" timestamp="2026-11-30T22:54:13.843Z" tests="4" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi48Ca14AuditoriaRegistraCancelamentoDescontoEAjusteRq08"/>
+    <testcase name="Contém CANCELAMENTO_PEDIDO, DESCONTO_MANUAL e AJUSTE_ESTOQUE" time="0.004" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi48Ca14AuditoriaRegistraCancelamentoDescontoEAjusteRq08"/>
+    <testcase name="Cada registro tem usuário, data/hora e unidade" time="0.004" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi48Ca14AuditoriaRegistraCancelamentoDescontoEAjusteRq08"/>
+    <testcase name="Cancelamento registrado pelo gerente f1 com o motivo" time="0.004" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi48Ca14AuditoriaRegistraCancelamentoDescontoEAjusteRq08"/>
+  </testsuite>
+  <testsuite name="05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08) / CT-API-49 · Gerente de Caruaru só vê auditoria da própria unidade" id="9fb57a88-3092-488b-b32c-77c314af5277" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 200" time="0.003" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi49GerenteDeCaruaruSoVeAuditoriaDaPropriaUnidade"/>
+    <testcase name="Nenhum registro de outra unidade" time="0.003" classname="05OperacaoDaLojaIsolamentoEntreUnidadesEAuditoriaRf06Rf08Rnf02Rq08CtApi49GerenteDeCaruaruSoVeAuditoriaDaPropriaUnidade"/>
+  </testsuite>
+  <testsuite name="06 · LGPD e privacidade (RNF03, RQ06) / CT-API-50 · Consulta pública do pedido não expõe o cliente" id="d99246eb-73c4-406a-bec8-9ce8b3fa7122" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Status HTTP 200" time="0.005" classname="06LgpdEPrivacidadeRnf03Rq06CtApi50ConsultaPublicaDoPedidoNaoExpoeOCliente"/>
+    <testcase name="Resposta sem clienteId, nome, e-mail ou telefone" time="0.005" classname="06LgpdEPrivacidadeRnf03Rq06CtApi50ConsultaPublicaDoPedidoNaoExpoeOCliente"/>
+  </testsuite>
+  <testsuite name="06 · LGPD e privacidade (RNF03, RQ06) / CT-API-51 · Relatório consolidado da matriz é anonimizado" id="a5dfeaa7-ef2c-44c1-b347-d2c99e74dd84" timestamp="2026-11-30T22:54:13.843Z" tests="3" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="06LgpdEPrivacidadeRnf03Rq06CtApi51RelatorioConsolidadoDaMatrizEAnonimizado"/>
+    <testcase name="Possui dados por unidade" time="0.004" classname="06LgpdEPrivacidadeRnf03Rq06CtApi51RelatorioConsolidadoDaMatrizEAnonimizado"/>
+    <testcase name="Não contém dados pessoais" time="0.004" classname="06LgpdEPrivacidadeRnf03Rq06CtApi51RelatorioConsolidadoDaMatrizEAnonimizado"/>
+  </testsuite>
+  <testsuite name="06 · LGPD e privacidade (RNF03, RQ06) / CT-API-52 · Gerente não acessa relatório consolidado" id="7389942e-05ee-4740-9bcd-1f11f5938820" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 403" time="0.003" classname="06LgpdEPrivacidadeRnf03Rq06CtApi52GerenteNaoAcessaRelatorioConsolidado"/>
+  </testsuite>
+  <testsuite name="06 · LGPD e privacidade (RNF03, RQ06) / CT-API-53 · Acesso a dados pessoais pela matriz" id="32442104-f638-46ef-ad97-3f19ac4ce25b" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="06LgpdEPrivacidadeRnf03Rq06CtApi53AcessoADadosPessoaisPelaMatriz"/>
+  </testsuite>
+  <testsuite name="06 · LGPD e privacidade (RNF03, RQ06) / CT-API-54 · Acesso a dados pessoais fica auditado" id="c6f5bf4c-9a2e-49c3-b34e-63c407098097" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="06LgpdEPrivacidadeRnf03Rq06CtApi54AcessoADadosPessoaisFicaAuditado"/>
+    <testcase name="Registro de acesso com finalidade" time="0.004" classname="06LgpdEPrivacidadeRnf03Rq06CtApi54AcessoADadosPessoaisFicaAuditado"/>
+  </testsuite>
+  <testsuite name="06 · LGPD e privacidade (RNF03, RQ06) / CT-API-55 · Direito de eliminação: Ana solicita anonimização" id="0ccd4950-25e8-4715-a351-a2cb44a1bb37" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 200" time="0.004" classname="06LgpdEPrivacidadeRnf03Rq06CtApi55DireitoDeEliminacaoAnaSolicitaAnonimizacao"/>
+    <testcase name="Confirmação" time="0.004" classname="06LgpdEPrivacidadeRnf03Rq06CtApi55DireitoDeEliminacaoAnaSolicitaAnonimizacao"/>
+  </testsuite>
+  <testsuite name="06 · LGPD e privacidade (RNF03, RQ06) / CT-API-56 · Após anonimização, os dados não são mais localizados" id="7e366765-7f64-40ae-9092-23e4e0907793" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.004">
+    <testcase name="Status HTTP 404" time="0.004" classname="06LgpdEPrivacidadeRnf03Rq06CtApi56AposAnonimizacaoOsDadosNaoSaoMaisLocalizados"/>
+  </testsuite>
+  <testsuite name="07 · Segurança da API / CT-API-57 · Bloqueio após 5 tentativas de login erradas" id="1100a27d-911b-4fa7-856d-92c555248d4d" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.110">
+    <testcase name="Status HTTP 423" time="0.110" classname="07SegurancaDaApiCtApi57BloqueioApos5TentativasDeLoginErradas"/>
+    <testcase name="Mensagem: &quot;Conta bloqueada temporariamente. Tente novamente em 15 minutos.&quot;" time="0.110" classname="07SegurancaDaApiCtApi57BloqueioApos5TentativasDeLoginErradas"/>
+  </testsuite>
+  <testsuite name="07 · Segurança da API / CT-API-58 · Conta bloqueada recusa até a senha correta" id="a6697a61-a1e2-4442-85bd-6dd070052195" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.002">
+    <testcase name="Status HTTP 423" time="0.002" classname="07SegurancaDaApiCtApi58ContaBloqueadaRecusaAteASenhaCorreta"/>
+  </testsuite>
+  <testsuite name="07 · Segurança da API / CT-API-59 · Token inválido é rejeitado" id="fc67d547-df3c-49bd-945a-434c91f54072" timestamp="2026-11-30T22:54:13.843Z" tests="1" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 401" time="0.003" classname="07SegurancaDaApiCtApi59TokenInvalidoERejeitado"/>
+  </testsuite>
+  <testsuite name="07 · Segurança da API / CT-API-60 · Cabeçalhos de segurança presentes" id="c7f437d6-cb95-495c-8c2a-752e2f405ead" timestamp="2026-11-30T22:54:13.843Z" tests="6" failures="0" errors="0" time="0.003">
+    <testcase name="Status HTTP 200" time="0.003" classname="07SegurancaDaApiCtApi60CabecalhosDeSegurancaPresentes"/>
+    <testcase name="Cabeçalho X-Content-Type-Options" time="0.003" classname="07SegurancaDaApiCtApi60CabecalhosDeSegurancaPresentes"/>
+    <testcase name="Cabeçalho X-Frame-Options" time="0.003" classname="07SegurancaDaApiCtApi60CabecalhosDeSegurancaPresentes"/>
+    <testcase name="Cabeçalho Content-Security-Policy" time="0.003" classname="07SegurancaDaApiCtApi60CabecalhosDeSegurancaPresentes"/>
+    <testcase name="Cabeçalho Referrer-Policy" time="0.003" classname="07SegurancaDaApiCtApi60CabecalhosDeSegurancaPresentes"/>
+    <testcase name="Não expõe X-Powered-By" time="0.003" classname="07SegurancaDaApiCtApi60CabecalhosDeSegurancaPresentes"/>
+  </testsuite>
+  <testsuite name="07 · Segurança da API / CT-API-61 · JSON malformado" id="85980c9a-8ae0-4fe9-9227-3737cd360c14" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.005">
+    <testcase name="Status HTTP 400" time="0.005" classname="07SegurancaDaApiCtApi61JsonMalformado"/>
+    <testcase name="Mensagem: &quot;JSON inválido.&quot;" time="0.005" classname="07SegurancaDaApiCtApi61JsonMalformado"/>
+  </testsuite>
+  <testsuite name="07 · Segurança da API / CT-API-62 · Tentativa de injeção no ID do produto" id="17eaaeb9-3203-45d1-b4a9-bc4bce1dc8cd" timestamp="2026-11-30T22:54:13.843Z" tests="2" failures="0" errors="0" time="0.002">
+    <testcase name="Status HTTP 422" time="0.002" classname="07SegurancaDaApiCtApi62TentativaDeInjecaoNoIdDoProduto"/>
+    <testcase name="Mensagem: &quot;Produto indisponível nesta unidade&quot;" time="0.002" classname="07SegurancaDaApiCtApi62TentativaDeInjecaoNoIdDoProduto"/>
+  </testsuite>
+</testsuites>

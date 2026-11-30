@@ -1,0 +1,224 @@
+{
+  "executadoEm": "2026-11-30T22:54:28.953Z",
+  "navegador": "Chrome 158.0.8127.88",
+  "total": 15,
+  "aprovados": 15,
+  "resultados": [
+    {
+      "id": "E2E-01",
+      "titulo": "Fluxo completo de compra no celular em até 3 cliques",
+      "requisitos": "RQ03, CA11, RF01–RF07",
+      "status": "APROVADO",
+      "detalhes": [
+        "Cliques após escolher o produto: 3 (meta ≤ 3)"
+      ],
+      "prints": [
+        "E2E-01a-cardapio.png",
+        "E2E-01b-finalizacao.png",
+        "E2E-01c-pedido-pago.png"
+      ],
+      "duracaoMs": 1185
+    },
+    {
+      "id": "E2E-02",
+      "titulo": "Pagamento recusado exibe mensagem e não conclui o pedido",
+      "requisitos": "CA08, RF05",
+      "status": "APROVADO",
+      "detalhes": [
+        "Mensagem: Pagamento não autorizado. Tente outro cartão ou forma de pagamento."
+      ],
+      "prints": [
+        "E2E-02-pagamento-recusado.png"
+      ],
+      "duracaoMs": 939
+    },
+    {
+      "id": "E2E-03",
+      "titulo": "Consentimento LGPD desmarcado por padrão e pedido concluído sem aceitar",
+      "requisitos": "CA12, RQ06, RNF03",
+      "status": "APROVADO",
+      "detalhes": [
+        "Checkbox \"Aceito receber promoções\" marcado ao abrir: false",
+        "Pedido concluído sem aceitar marketing"
+      ],
+      "prints": [
+        "E2E-03-consentimento-desmarcado.png"
+      ],
+      "duracaoMs": 534
+    },
+    {
+      "id": "E2E-04",
+      "titulo": "Quiosque de Caruaru não exibe produtos que exigem cozinha completa",
+      "requisitos": "CA02, RF02",
+      "status": "APROVADO",
+      "detalhes": [
+        "Cuscuz visível: false · Café da manhã completo visível: false · Bolo (sem estoque) visível: false"
+      ],
+      "prints": [
+        "E2E-04-cardapio-caruaru.png"
+      ],
+      "duracaoMs": 275
+    },
+    {
+      "id": "E2E-05",
+      "titulo": "Login com senha inválida exibe mensagem de erro",
+      "requisitos": "CTS02",
+      "status": "APROVADO",
+      "detalhes": [
+        "Mensagem: E-mail ou senha incorretos."
+      ],
+      "prints": [
+        "E2E-05-login-invalido.png"
+      ],
+      "duracaoMs": 668
+    },
+    {
+      "id": "E2E-06",
+      "titulo": "Cliente logado usa 200 pontos como desconto",
+      "requisitos": "CA05, RF04",
+      "status": "APROVADO",
+      "detalhes": [
+        "Subtotal R$ 42,00 · Desconto − R$ 10,00 · Total R$ 32,00",
+        "Total: R$ 32,00 · você ganhou 32 pontos"
+      ],
+      "prints": [
+        "E2E-06a-resgate-pontos.png",
+        "E2E-06b-pedido-com-pontos.png"
+      ],
+      "duracaoMs": 1923
+    },
+    {
+      "id": "E2E-07",
+      "titulo": "Botão \"Finalizar\" desabilitado com pedido vazio",
+      "requisitos": "CA15",
+      "status": "APROVADO",
+      "detalhes": [
+        "Finalizar habilitado com carrinho vazio: false · Barra: \"Seu pedido está vazio\""
+      ],
+      "prints": [
+        "E2E-07-carrinho-vazio.png"
+      ],
+      "duracaoMs": 223
+    },
+    {
+      "id": "E2E-08",
+      "titulo": "Serviço de pagamento fora do ar: mensagem clara e nova tentativa com sucesso",
+      "requisitos": "CA09, RQ04",
+      "status": "APROVADO",
+      "detalhes": [
+        "Mensagem: Não foi possível processar o pagamento. Nenhum valor foi cobrado.",
+        "Após o serviço voltar, a nova tentativa foi aprovada (mesmo pedido)"
+      ],
+      "prints": [
+        "E2E-08a-pagamento-fora-do-ar.png",
+        "E2E-08b-recuperacao.png"
+      ],
+      "duracaoMs": 826
+    },
+    {
+      "id": "RESP-01",
+      "titulo": "Responsividade – Android pequeno (Galaxy S8) (360×740)",
+      "requisitos": "RNF01",
+      "status": "APROVADO",
+      "detalhes": [
+        "Largura da tela 360px · largura do conteúdo 360px · 9 elementos de toque",
+        "Sem rolagem horizontal · todos os alvos de toque ≥ 44px"
+      ],
+      "prints": [
+        "RESP-01-360x740-cardapio.png",
+        "RESP-01-360x740-finalizacao.png"
+      ],
+      "duracaoMs": 644
+    },
+    {
+      "id": "RESP-02",
+      "titulo": "Responsividade – iPhone 13 mini (375×812)",
+      "requisitos": "RNF01",
+      "status": "APROVADO",
+      "detalhes": [
+        "Largura da tela 375px · largura do conteúdo 375px · 9 elementos de toque",
+        "Sem rolagem horizontal · todos os alvos de toque ≥ 44px"
+      ],
+      "prints": [
+        "RESP-02-375x812-cardapio.png",
+        "RESP-02-375x812-finalizacao.png"
+      ],
+      "duracaoMs": 636
+    },
+    {
+      "id": "RESP-03",
+      "titulo": "Responsividade – iPhone 14 (390×844)",
+      "requisitos": "RNF01",
+      "status": "APROVADO",
+      "detalhes": [
+        "Largura da tela 390px · largura do conteúdo 390px · 9 elementos de toque",
+        "Sem rolagem horizontal · todos os alvos de toque ≥ 44px"
+      ],
+      "prints": [
+        "RESP-03-390x844-cardapio.png",
+        "RESP-03-390x844-finalizacao.png"
+      ],
+      "duracaoMs": 643
+    },
+    {
+      "id": "RESP-04",
+      "titulo": "Responsividade – iPhone 14 Pro Max (430×932)",
+      "requisitos": "RNF01",
+      "status": "APROVADO",
+      "detalhes": [
+        "Largura da tela 430px · largura do conteúdo 430px · 9 elementos de toque",
+        "Sem rolagem horizontal · todos os alvos de toque ≥ 44px"
+      ],
+      "prints": [
+        "RESP-04-430x932-cardapio.png",
+        "RESP-04-430x932-finalizacao.png"
+      ],
+      "duracaoMs": 621
+    },
+    {
+      "id": "RESP-05",
+      "titulo": "Responsividade – Tablet (iPad) (768×1024)",
+      "requisitos": "RNF01",
+      "status": "APROVADO",
+      "detalhes": [
+        "Largura da tela 768px · largura do conteúdo 768px · 9 elementos de toque",
+        "Sem rolagem horizontal · todos os alvos de toque ≥ 44px"
+      ],
+      "prints": [
+        "RESP-05-768x1024-cardapio.png",
+        "RESP-05-768x1024-finalizacao.png"
+      ],
+      "duracaoMs": 709
+    },
+    {
+      "id": "RESP-06",
+      "titulo": "Responsividade – Totem vertical (Full HD) (1080×1920)",
+      "requisitos": "RNF01",
+      "status": "APROVADO",
+      "detalhes": [
+        "Largura da tela 1080px · largura do conteúdo 1080px · 9 elementos de toque",
+        "Sem rolagem horizontal · todos os alvos de toque ≥ 44px"
+      ],
+      "prints": [
+        "RESP-06-1080x1920-cardapio.png",
+        "RESP-06-1080x1920-finalizacao.png"
+      ],
+      "duracaoMs": 957
+    },
+    {
+      "id": "RESP-07",
+      "titulo": "Responsividade – Desktop (1366×768)",
+      "requisitos": "RNF01",
+      "status": "APROVADO",
+      "detalhes": [
+        "Largura da tela 1351px · largura do conteúdo 1351px · 9 elementos de toque",
+        "Sem rolagem horizontal · todos os alvos de toque ≥ 44px"
+      ],
+      "prints": [
+        "RESP-07-1366x768-cardapio.png",
+        "RESP-07-1366x768-finalizacao.png"
+      ],
+      "duracaoMs": 729
+    }
+  ]
+}

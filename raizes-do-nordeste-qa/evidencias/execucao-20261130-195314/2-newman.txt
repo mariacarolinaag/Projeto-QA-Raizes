@@ -1,0 +1,415 @@
+
+> raizes-do-nordeste-sistema-simulado@1.0.0 test:api
+> newman run testes/api/raizes-api.postman_collection.json -e testes/api/local.postman_environment.json -r cli,htmlextra,junit --reporter-htmlextra-export ../evidencias/02-api/relatorio-newman.html --reporter-junit-export ../evidencias/02-api/resultado-newman.xml
+
+newman
+
+Raízes do Nordeste – Testes de API, Integração e Sistema
+
+□ 00 · Preparação do ambiente
+└ Reiniciar dados da API
+  POST http://127.0.0.1:3000/api/test/reset [204 No Content, 571B, 85ms]
+  √  Status HTTP 204
+
+└ Reiniciar serviço de pagamento simulado
+  POST http://127.0.0.1:4000/admin/reset [204 No Content, 111B, 8ms]
+  √  Status HTTP 204
+
+└ CT-API-01 · Saúde da API e do serviço de pagamento (RQ08)
+  GET http://127.0.0.1:3000/api/saude [200 OK, 700B, 17ms]
+  √  Status HTTP 200
+  √  Tempo de resposta < 1000 ms
+  √  API e pagamento operacionais
+  √  Resposta possui ID de rastreio (X-Request-Id)
+
+└ Login – cliente Ana (300 pontos)
+  POST http://127.0.0.1:3000/api/auth/login [200 OK, 784B, 95ms]
+  √  Status HTTP 200
+
+└ Login – cliente Bruno (50 pontos)
+  POST http://127.0.0.1:3000/api/auth/login [200 OK, 785B, 83ms]
+  √  Status HTTP 200
+
+└ Login – gerente Recife (u1)
+  POST http://127.0.0.1:3000/api/auth/login [200 OK, 787B, 77ms]
+  √  Status HTTP 200
+
+└ Login – gerente Caruaru (u2)
+  POST http://127.0.0.1:3000/api/auth/login [200 OK, 786B, 67ms]
+  √  Status HTTP 200
+
+└ Login – franqueadora (matriz)
+  POST http://127.0.0.1:3000/api/auth/login [200 OK, 794B, 71ms]
+  √  Status HTTP 200
+
+□ 01 · Autenticação
+└ CT-API-02 · Login com credenciais válidas
+  POST http://127.0.0.1:3000/api/auth/login [200 OK, 784B, 74ms]
+  √  Status HTTP 200
+  √  Retorna token e perfil CLIENTE
+  √  Não devolve senha nem hash
+
+└ CT-API-03 · Login com senha inválida
+  POST http://127.0.0.1:3000/api/auth/login [401 Unauthorized, 678B, 72ms]
+  √  Status HTTP 401
+  √  Mensagem: "E-mail ou senha incorretos."
+
+└ CT-API-04 · Login com e-mail inexistente (mesma mensagem – evita enumeração)
+  POST http://127.0.0.1:3000/api/auth/login [401 Unauthorized, 678B, 3ms]
+  √  Status HTTP 401
+  √  Mensagem: "E-mail ou senha incorretos."
+
+└ CT-API-05 · Login sem informar senha
+  POST http://127.0.0.1:3000/api/auth/login [400 Bad Request, 673B, 2ms]
+  √  Status HTTP 400
+  √  Mensagem: "Informe e-mail e senha."
+
+□ 02 · Cardápio por unidade (RF01, RF02)
+└ CT-API-06 · Listar unidades (RF01)
+  GET http://127.0.0.1:3000/api/unidades [200 OK, 980B, 4ms]
+  √  Status HTTP 200
+  √  Tempo de resposta < 2000 ms
+  √  Retorna 3 unidades
+
+└ CT-API-07 · CA01 – Cardápio Recife (cozinha completa, novembro)
+  GET http://127.0.0.1:3000/api/unidades/u1/cardapio [200 OK, 1.28kB, 6ms]
+  √  Status HTTP 200
+  √  Tempo de resposta < 2000 ms
+  √  Exibe cuscuz e café da manhã completo
+  √  Não exibe produtos juninos em novembro
+
+└ CT-API-08 · CA02 – Cardápio Caruaru (cozinha reduzida)
+  GET http://127.0.0.1:3000/api/unidades/u2/cardapio [200 OK, 1kB, 6ms]
+  √  Status HTTP 200
+  √  Não exibe produtos que exigem cozinha completa
+  √  Não exibe produto sem estoque (bolo de macaxeira)
+  √  Exibe tapioca
+
+└ CT-API-09 · Preço regional em São Paulo
+  GET http://127.0.0.1:3000/api/unidades/u3/cardapio [200 OK, 1.28kB, 4ms]
+  √  Status HTTP 200
+  √  Tapioca custa R$ 14,00 em SP
+
+└ CT-API-10 · Cardápio em junho exibe produtos juninos
+  GET http://127.0.0.1:3000/api/unidades/u1/cardapio [200 OK, 1.44kB, 5ms]
+  √  Status HTTP 200
+  √  Exibe canjica e pamonha em junho
+
+└ CT-API-11 · Unidade inexistente
+  GET http://127.0.0.1:3000/api/unidades/u999/cardapio [404 Not Found, 672B, 4ms]
+  √  Status HTTP 404
+  √  Mensagem: "Unidade não encontrada."
+
+□ 03 · Criação de pedido (RF02, RF03, RF04)
+└ CT-API-12 · CA02 – Cuscuz no quiosque de Caruaru (forçado pela API)
+  POST http://127.0.0.1:3000/api/pedidos [422 Unprocessable Entity, 711B, 8ms]
+  √  Status HTTP 422
+  √  Mensagem: "Produto indisponível nesta unidade"
+
+└ CT-API-13 · CA03 – Canjica junina em novembro
+  POST http://127.0.0.1:3000/api/pedidos [422 Unprocessable Entity, 701B, 5ms]
+  √  Status HTTP 422
+  √  Mensagem: "Produto fora de temporada"
+
+└ CT-API-14 · CA15 – Pedido sem itens
+  POST http://127.0.0.1:3000/api/pedidos [400 Bad Request, 688B, 5ms]
+  √  Status HTTP 400
+  √  Mensagem: "Adicione pelo menos um item ao pedido."
+
+└ CT-API-15 · Quantidade inválida (0)
+  POST http://127.0.0.1:3000/api/pedidos [400 Bad Request, 708B, 4ms]
+  √  Status HTTP 400
+  √  Mensagem: "Quantidade inválida. Informe de 1 a 20 unidades por item."
+
+└ CT-API-16 · Produto sem estoque (bolo em Caruaru)
+  POST http://127.0.0.1:3000/api/pedidos [422 Unprocessable Entity, 714B, 4ms]
+  √  Status HTTP 422
+  √  Mensagem: "Estoque insuficiente para este produto"
+
+└ CT-API-17 · CA04 – Pedido com 3 tapiocas em Recife (total R$ 36,00)
+  POST http://127.0.0.1:3000/api/pedidos [201 Created, 1.09kB, 5ms]
+  √  Status HTTP 201
+  √  Tempo de resposta < 1500 ms
+  √  Total = R$ 36,00 e status AGUARDANDO_PAGAMENTO
+
+└ CT-API-18 · CA06 – Bruno tenta resgatar 100 pontos tendo 50
+  POST http://127.0.0.1:3000/api/pedidos [422 Unprocessable Entity, 687B, 4ms]
+  √  Status HTTP 422
+  √  Mensagem: "Saldo de pontos insuficiente"
+
+└ CT-API-19 · Resgate de pontos sem login
+  POST http://127.0.0.1:3000/api/pedidos [401 Unauthorized, 685B, 5ms]
+  √  Status HTTP 401
+  √  Mensagem: "Faça login para usar seus pontos."
+
+└ CT-API-20 · CA05 – Ana resgata 200 pontos em São Paulo (pontos de outra unidade)
+  POST http://127.0.0.1:3000/api/pedidos [201 Created, 1.1kB, 5ms]
+  √  Status HTTP 201
+  √  Subtotal R$ 42,00 (preço regional), desconto R$ 10,00, total R$ 32,00
+
+└ CT-API-21 · CA12 – Consentimento registrado com data e hora (RQ06)
+  GET http://127.0.0.1:3000/api/me/consentimentos [200 OK, 763B, 4ms]
+  √  Status HTTP 200
+  √  Consentimento de marketing registrado como NÃO aceito
+  √  Registro possui data e hora válidas
+
+□ 04 · Pagamento desacoplado e tolerância a falhas (RF05, RF06, RF07, RQ04)
+└ CT-API-22 · CA07 – Pagamento aprovado
+  POST http://127.0.0.1:3000/api/pedidos/PED-34F2F096BCC0/pagamento [200 OK, 1.16kB, 21ms]
+  √  Status HTTP 200
+  √  Tempo de resposta < 1500 ms
+  √  Status PAGO com transação registrada
+
+└ CT-API-23 · CA07 – Pedido pago entra na fila da cozinha (RF07)
+  GET http://127.0.0.1:3000/api/unidades/u1/cozinha [200 OK, 1.17kB, 5ms]
+  √  Status HTTP 200
+  √  Pedido está na fila da cozinha de Recife
+
+└ CT-API-24 · CA10 – Notificação de pagamento duplicada é ignorada
+  POST http://127.0.0.1:3000/api/pagamentos/webhook [200 OK, 1.23kB, 4ms]
+  √  Status HTTP 200
+  √  Duplicata reconhecida
+
+└ CT-API-25 · CA10 – Existe apenas 1 cobrança no serviço externo
+  GET http://127.0.0.1:4000/admin/transacoes?pedidoId=PED-34F2F096BCC0 [200 OK, 386B, 6ms]
+  √  Status HTTP 200
+  √  Exatamente 1 transação para o pedido
+
+└ CT-API-26 · Pagar novamente um pedido já pago
+  POST http://127.0.0.1:3000/api/pedidos/PED-34F2F096BCC0/pagamento [409 Conflict, 691B, 5ms]
+  √  Status HTTP 409
+  √  Mensagem: "Este pedido não está aguardando pagamento."
+
+└ CT-API-27 · CA05 – Pagamento do pedido da Ana com pontos
+  POST http://127.0.0.1:3000/api/pedidos/PED-2047A7C6E30A/pagamento [200 OK, 1.17kB, 10ms]
+  √  Status HTTP 200
+  √  Pago e gerou 32 pontos
+
+└ CT-API-28 · CA05 – Saldo de pontos atualizado (300 − 200 + 32 = 132)
+  GET http://127.0.0.1:3000/api/me [200 OK, 726B, 4ms]
+  √  Status HTTP 200
+  √  Saldo = 132 pontos
+
+└ Preparação – pedido para cartão recusado
+  POST http://127.0.0.1:3000/api/pedidos [201 Created, 1.08kB, 6ms]
+  √  Status HTTP 201
+
+└ CT-API-29 · CA08 – Pagamento negado
+  POST http://127.0.0.1:3000/api/pedidos/PED-C27693AF3C81/pagamento [402 Payment Required, 1.32kB, 11ms]
+  √  Status HTTP 402
+  √  Mensagem: "Pagamento não autorizado."
+  √  Pedido CANCELADO
+
+└ CT-API-30 · CA08 – Pedido recusado NÃO vai para a cozinha
+  GET http://127.0.0.1:3000/api/unidades/u1/cozinha [200 OK, 1.17kB, 5ms]
+  √  Status HTTP 200
+  √  Pedido recusado ausente da fila
+
+└ Preparação – colocar serviço de pagamento FORA DO AR
+  POST http://127.0.0.1:4000/admin/modo [200 OK, 233B, 3ms]
+  √  Status HTTP 200
+
+└ Preparação – pedido durante a falha
+  POST http://127.0.0.1:3000/api/pedidos [201 Created, 1.09kB, 4ms]
+  √  Status HTTP 201
+
+└ CT-API-31 · CA09 – Serviço de pagamento fora do ar
+  POST http://127.0.0.1:3000/api/pedidos/PED-13647B8311CD/pagamento [503 Service Unavailable, 1.3kB, 6ms]
+  √  Status HTTP 503
+  √  Mensagem: "Não foi possível processar o pagamento. Nenhum valor foi cobrado."
+  √  Pedido NÃO fica como PAGO
+
+└ Preparação – colocar serviço de pagamento LENTO (> timeout de 2 s)
+  POST http://127.0.0.1:4000/admin/modo [200 OK, 228B, 6ms]
+  √  Status HTTP 200
+
+└ CT-API-32 · CA09 – Timeout do serviço de pagamento
+  POST http://127.0.0.1:3000/api/pedidos/PED-13647B8311CD/pagamento [503 Service Unavailable, 1.41kB, 2s]
+  √  Status HTTP 503
+  √  Mensagem: "Não foi possível processar o pagamento. Nenhum valor foi cobrado."
+  √  Sistema desiste em até ~2,5 s (não trava o cliente)
+
+└ CT-API-33 · CA09 – Nenhuma cobrança registrada após as falhas
+  GET http://127.0.0.1:4000/admin/transacoes?pedidoId=PED-13647B8311CD [200 OK, 212B, 8ms]
+  √  Status HTTP 200
+  √  Zero transações para o pedido
+
+└ Preparação – restaurar serviço de pagamento
+  POST http://127.0.0.1:4000/admin/modo [200 OK, 229B, 4ms]
+  √  Status HTTP 200
+
+└ CT-API-34 · Recuperação: nova tentativa após a falha é aprovada
+  POST http://127.0.0.1:3000/api/pedidos/PED-13647B8311CD/pagamento [200 OK, 1.38kB, 12ms]
+  √  Status HTTP 200
+  √  Pedido PAGO
+
+└ CT-API-35 · Recuperação gerou exatamente 1 cobrança
+  GET http://127.0.0.1:4000/admin/transacoes?pedidoId=PED-13647B8311CD [200 OK, 386B, 6ms]
+  √  Status HTTP 200
+  √  Exatamente 1 transação
+
+└ CT-API-36 · Webhook sem assinatura é rejeitado
+  POST http://127.0.0.1:3000/api/pagamentos/webhook [401 Unauthorized, 683B, 4ms]
+  √  Status HTTP 401
+  √  Mensagem: "Assinatura do webhook inválida."
+
+□ 05 · Operação da loja, isolamento entre unidades e auditoria (RF06, RF08, RNF02, RQ08)
+└ CT-API-37 · CA13 – Gerente de Caruaru tenta cancelar pedido de Recife
+  POST http://127.0.0.1:3000/api/pedidos/PED-34F2F096BCC0/cancelar [403 Forbidden, 662B, 7ms]
+  √  Status HTTP 403
+  √  Mensagem: "Acesso negado."
+
+└ CT-API-38 · CA13 – Gerente de Caruaru tenta ver a cozinha de Recife
+  GET http://127.0.0.1:3000/api/unidades/u1/cozinha [403 Forbidden, 662B, 4ms]
+  √  Status HTTP 403
+  √  Mensagem: "Acesso negado."
+
+└ CT-API-39 · Acesso à cozinha sem autenticação
+  GET http://127.0.0.1:3000/api/unidades/u1/cozinha [401 Unauthorized, 678B, 5ms]
+  √  Status HTTP 401
+  √  Mensagem: "Autenticação necessária."
+
+└ CT-API-40 · Cliente tenta acessar a auditoria
+  GET http://127.0.0.1:3000/api/auditoria [403 Forbidden, 662B, 4ms]
+  √  Status HTTP 403
+
+└ CT-API-41 · Loja avança status: PAGO → EM_PREPARO
+  PATCH http://127.0.0.1:3000/api/pedidos/PED-34F2F096BCC0/status [200 OK, 1.25kB, 5ms]
+  √  Status HTTP 200
+  √  Status EM_PREPARO
+
+└ CT-API-42 · Transição inválida: EM_PREPARO → RETIRADO
+  PATCH http://127.0.0.1:3000/api/pedidos/PED-34F2F096BCC0/status [409 Conflict, 679B, 5ms]
+  √  Status HTTP 409
+  √  Mensagem: "Transição de status inválida."
+
+└ Preparação – pedido para desconto manual
+  POST http://127.0.0.1:3000/api/pedidos [201 Created, 1.09kB, 5ms]
+  √  Status HTTP 201
+
+└ CT-API-43 · CA14 – Gerente aplica desconto de R$ 5,00
+  POST http://127.0.0.1:3000/api/pedidos/PED-948CFC2CD51E/desconto [200 OK, 1.09kB, 4ms]
+  √  Status HTTP 200
+  √  Total R$ 32,00 → R$ 27,00
+
+└ CT-API-44 · Desconto acima de 30% é bloqueado
+  POST http://127.0.0.1:3000/api/pedidos/PED-948CFC2CD51E/desconto [422 Unprocessable Entity, 711B, 4ms]
+  √  Status HTTP 422
+  √  Mensagem: "Desconto acima do limite permitido (30% do subtotal)"
+
+└ CT-API-45 · Cancelamento sem motivo é recusado
+  POST http://127.0.0.1:3000/api/pedidos/PED-34F2F096BCC0/cancelar [400 Bad Request, 683B, 5ms]
+  √  Status HTTP 400
+  √  Mensagem: "Informe o motivo do cancelamento."
+
+└ CT-API-46 · CA14 – Gerente cancela pedido em preparo
+  POST http://127.0.0.1:3000/api/pedidos/PED-34F2F096BCC0/cancelar [200 OK, 1.43kB, 5ms]
+  √  Status HTTP 200
+  √  Pedido CANCELADO com estorno solicitado
+
+└ CT-API-47 · Ajuste de estoque pelo gerente
+  PATCH http://127.0.0.1:3000/api/unidades/u1/estoque/p1 [200 OK, 681B, 5ms]
+  √  Status HTTP 200
+
+└ CT-API-48 · CA14 – Auditoria registra cancelamento, desconto e ajuste (RQ08)
+  GET http://127.0.0.1:3000/api/auditoria [200 OK, 1.33kB, 5ms]
+  √  Status HTTP 200
+  √  Contém CANCELAMENTO_PEDIDO, DESCONTO_MANUAL e AJUSTE_ESTOQUE
+  √  Cada registro tem usuário, data/hora e unidade
+  √  Cancelamento registrado pelo gerente f1 com o motivo
+
+└ CT-API-49 · Gerente de Caruaru só vê auditoria da própria unidade
+  GET http://127.0.0.1:3000/api/auditoria [200 OK, 631B, 5ms]
+  √  Status HTTP 200
+  √  Nenhum registro de outra unidade
+
+□ 06 · LGPD e privacidade (RNF03, RQ06)
+└ CT-API-50 · Consulta pública do pedido não expõe o cliente
+  GET http://127.0.0.1:3000/api/pedidos/PED-2047A7C6E30A [200 OK, 1.17kB, 5ms]
+  √  Status HTTP 200
+  √  Resposta sem clienteId, nome, e-mail ou telefone
+
+└ CT-API-51 · Relatório consolidado da matriz é anonimizado
+  GET http://127.0.0.1:3000/api/relatorios/vendas [200 OK, 1.17kB, 8ms]
+  √  Status HTTP 200
+  √  Possui dados por unidade
+  √  Não contém dados pessoais
+
+└ CT-API-52 · Gerente não acessa relatório consolidado
+  GET http://127.0.0.1:3000/api/relatorios/vendas [403 Forbidden, 662B, 5ms]
+  √  Status HTTP 403
+
+└ CT-API-53 · Acesso a dados pessoais pela matriz
+  GET http://127.0.0.1:3000/api/clientes/c1?finalidade=Atendimento%20a%20reclamacao [200 OK, 726B, 5ms]
+  √  Status HTTP 200
+
+└ CT-API-54 · Acesso a dados pessoais fica auditado
+  GET http://127.0.0.1:3000/api/auditoria?acao=ACESSO_DADOS_PESSOAIS [200 OK, 825B, 5ms]
+  √  Status HTTP 200
+  √  Registro de acesso com finalidade
+
+└ CT-API-55 · Direito de eliminação: Ana solicita anonimização
+  DELETE http://127.0.0.1:3000/api/me [200 OK, 684B, 4ms]
+  √  Status HTTP 200
+  √  Confirmação
+
+└ CT-API-56 · Após anonimização, os dados não são mais localizados
+  GET http://127.0.0.1:3000/api/clientes/c1 [404 Not Found, 672B, 4ms]
+  √  Status HTTP 404
+
+□ 07 · Segurança da API
+└ CT-API-57 · Bloqueio após 5 tentativas de login erradas
+  POST http://127.0.0.1:3000/api/auth/login [401 Unauthorized, 678B, 128ms]
+  POST http://127.0.0.1:3000/api/auth/login [401 Unauthorized, 678B, 134ms]
+  POST http://127.0.0.1:3000/api/auth/login [401 Unauthorized, 678B, 127ms]
+  POST http://127.0.0.1:3000/api/auth/login [401 Unauthorized, 678B, 123ms]
+  POST http://127.0.0.1:3000/api/auth/login [423 Locked, 708B, 123ms]
+  √  Status HTTP 423
+  √  Mensagem: "Conta bloqueada temporariamente. Tente novamente em 15 minutos."
+
+└ CT-API-58 · Conta bloqueada recusa até a senha correta
+  POST http://127.0.0.1:3000/api/auth/login [423 Locked, 708B, 4ms]
+  √  Status HTTP 423
+
+└ CT-API-59 · Token inválido é rejeitado
+  GET http://127.0.0.1:3000/api/me [401 Unauthorized, 678B, 5ms]
+  √  Status HTTP 401
+
+└ CT-API-60 · Cabeçalhos de segurança presentes
+  GET http://127.0.0.1:3000/api/unidades [200 OK, 980B, 4ms]
+  √  Status HTTP 200
+  √  Cabeçalho X-Content-Type-Options
+  √  Cabeçalho X-Frame-Options
+  √  Cabeçalho Content-Security-Policy
+  √  Cabeçalho Referrer-Policy
+  √  Não expõe X-Powered-By
+
+└ CT-API-61 · JSON malformado
+  POST http://127.0.0.1:3000/api/pedidos [400 Bad Request, 665B, 12ms]
+  √  Status HTTP 400
+  √  Mensagem: "JSON inválido."
+
+└ CT-API-62 · Tentativa de injeção no ID do produto
+  POST http://127.0.0.1:3000/api/pedidos [422 Unprocessable Entity, 722B, 4ms]
+  √  Status HTTP 422
+  √  Mensagem: "Produto indisponível nesta unidade"
+
+┌─────────────────────────┬──────────────────┬─────────────────┐
+│                         │         executed │          failed │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              iterations │                1 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│                requests │               79 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│            test-scripts │               75 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│      prerequest-scripts │                2 │               0 │
+├─────────────────────────┼──────────────────┼─────────────────┤
+│              assertions │              151 │               0 │
+├─────────────────────────┴──────────────────┴─────────────────┤
+│ total run duration: 14.1s                                    │
+├──────────────────────────────────────────────────────────────┤
+│ total data received: 18.09kB (approx)                        │
+├──────────────────────────────────────────────────────────────┤
+│ average response time: 46ms [min: 2ms, max: 2s, s.d.: 225ms] │
+└──────────────────────────────────────────────────────────────┘

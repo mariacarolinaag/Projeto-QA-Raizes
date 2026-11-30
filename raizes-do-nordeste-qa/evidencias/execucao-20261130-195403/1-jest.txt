@@ -1,0 +1,59 @@
+
+> raizes-do-nordeste-sistema-simulado@1.0.0 test:unit
+> jest testes/unitarios --coverage
+
+PASS testes/unitarios/regras.test.js
+  TU01–TU06 · Disponibilidade do produto na unidade (RF02, RQ07)
+    √ TU01 – produto comum está disponível em unidade com estoque (4 ms)
+    √ TU02 – produto que exige cozinha completa é recusado no quiosque (1 ms)
+    √ TU03 – produto que exige cozinha completa é aceito em unidade completa (1 ms)
+    √ TU04 – produto junino é recusado fora de temporada (novembro)
+    √ TU05 – produto junino é aceito em junho
+    √ TU06 – estoque menor que a quantidade pedida é recusado (1 ms)
+    √ TU07 – produto inexistente ou inativo é recusado
+  TU08–TU09 · Preço regional
+    √ TU08 – usa o preço padrão quando a unidade não tem preço regional (1 ms)
+    √ TU09 – usa o preço regional quando existir (São Paulo)
+  TU10–TU13 · Quantidade e totais (RF03)
+    √ TU10 – quantidade 1 é válida
+    √ TU10 – quantidade 5 é válida
+    √ TU10 – quantidade 20 é válida
+    √ TU11 – quantidade 0 é inválida
+    √ TU11 – quantidade -1 é inválida (1 ms)
+    √ TU11 – quantidade 21 é inválida
+    √ TU11 – quantidade 1.5 é inválida
+    √ TU11 – quantidade "2" é inválida
+    √ TU11 – quantidade null é inválida
+    √ TU12 – subtotal soma preço × quantidade (2 tapiocas de R$ 12 = R$ 24)
+    √ TU13 – subtotal arredonda centavos corretamente (0,1 + 0,2) (1 ms)
+  TU14–TU19 · Fidelidade (RF04)
+    √ TU14 – 200 pontos valem R$ 10,00 de desconto
+    √ TU15 – pedido de R$ 45,90 gera 45 pontos (arredonda para baixo)
+    √ TU16 – resgate válido dentro do saldo
+    √ TU17 – resgate acima do saldo é recusado (1 ms)
+    √ TU18 – pontos negativos ou fracionados são recusados
+    √ TU19 – desconto em pontos não pode cobrir o pedido inteiro
+  TU20–TU22 · Desconto manual do gerente (RF08)
+    √ TU20 – desconto até 30% do subtotal é aceito
+    √ TU21 – desconto acumulado acima de 30% é recusado
+    √ TU22 – desconto zero, negativo ou não numérico é recusado
+  TU23–TU24 · Fluxo de status do pedido (RF06)
+    √ TU23 – transição PAGO → EM_PREPARO é permitida
+    √ TU23 – transição EM_PREPARO → PRONTO é permitida
+    √ TU23 – transição PRONTO → RETIRADO é permitida
+    √ TU24 – transição AGUARDANDO_PAGAMENTO → EM_PREPARO é bloqueada
+    √ TU24 – transição PAGO → RETIRADO é bloqueada
+    √ TU24 – transição CANCELADO → PAGO é bloqueada (1 ms)
+    √ TU24 – transição RETIRADO → PRONTO é bloqueada
+
+-----------|---------|----------|---------|---------|-------------------
+File       | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-----------|---------|----------|---------|---------|-------------------
+All files  |     100 |    95.65 |     100 |     100 |                   
+ regras.js |     100 |    95.65 |     100 |     100 | 45,50             
+-----------|---------|----------|---------|---------|-------------------
+Test Suites: 1 passed, 1 total
+Tests:       36 passed, 36 total
+Snapshots:   0 total
+Time:        1.213 s
+Ran all test suites matching /testes\\unitarios/i.

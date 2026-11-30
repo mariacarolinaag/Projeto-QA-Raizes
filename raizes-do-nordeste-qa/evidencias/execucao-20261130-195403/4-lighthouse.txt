@@ -1,0 +1,212 @@
+2026-11-30T22:54:45.008Z LH:ChromeLauncher Waiting for browser.
+2026-11-30T22:54:45.009Z LH:ChromeLauncher Waiting for browser...
+2026-11-30T22:54:45.513Z LH:ChromeLauncher Waiting for browser.....
+2026-11-30T22:54:45.519Z LH:ChromeLauncher Waiting for browser.....[32m√[0m
+2026-11-30T22:54:47.097Z LH:status Connecting to browser
+2026-11-30T22:54:47.117Z LH:status Navigating to about:blank
+2026-11-30T22:54:47.136Z LH:status Benchmarking machine
+2026-11-30T22:54:48.153Z LH:status Preparing target for navigation mode
+2026-11-30T22:54:48.183Z LH:status Cleaning origin data
+2026-11-30T22:54:48.254Z LH:status Cleaning browser cache
+2026-11-30T22:54:48.300Z LH:status Preparing network conditions
+2026-11-30T22:54:48.420Z LH:status Navigating to http://127.0.0.1:3000/
+2026-11-30T22:54:51.177Z LH:status Getting artifact: DevtoolsLog
+2026-11-30T22:54:51.178Z LH:status Getting artifact: Trace
+2026-11-30T22:54:51.178Z LH:status Getting artifact: RootCauses
+2026-11-30T22:54:51.466Z LH:RootCauses:error Cannot read properties of undefined (reading 'frame_sequence')
+2026-11-30T22:54:51.466Z LH:status Getting artifact: Accessibility
+2026-11-30T22:54:51.706Z LH:status Getting artifact: AnchorElements
+2026-11-30T22:54:51.716Z LH:status Getting artifact: ConsoleMessages
+2026-11-30T22:54:51.716Z LH:status Getting artifact: CSSUsage
+2026-11-30T22:54:51.737Z LH:status Getting artifact: Doctype
+2026-11-30T22:54:51.739Z LH:status Getting artifact: DOMStats
+2026-11-30T22:54:51.747Z LH:status Getting artifact: FontSize
+2026-11-30T22:54:51.760Z LH:status Getting artifact: Inputs
+2026-11-30T22:54:51.766Z LH:status Getting artifact: ImageElements
+2026-11-30T22:54:51.776Z LH:status Getting artifact: InspectorIssues
+2026-11-30T22:54:51.777Z LH:status Getting artifact: JsUsage
+2026-11-30T22:54:51.777Z LH:status Getting artifact: LinkElements
+2026-11-30T22:54:51.782Z LH:status Getting artifact: MainDocumentContent
+2026-11-30T22:54:51.786Z LH:status Getting artifact: MetaElements
+2026-11-30T22:54:51.791Z LH:status Getting artifact: NetworkUserAgent
+2026-11-30T22:54:51.791Z LH:status Getting artifact: OptimizedImages
+2026-11-30T22:54:51.791Z LH:status Getting artifact: ResponseCompression
+2026-11-30T22:54:51.801Z LH:status Getting artifact: RobotsTxt
+2026-11-30T22:54:51.807Z LH:status Getting artifact: Scripts
+2026-11-30T22:54:51.808Z LH:status Getting artifact: SourceMaps
+2026-11-30T22:54:51.808Z LH:status Getting artifact: Stacks
+2026-11-30T22:54:51.808Z LH:status Collect stacks
+2026-11-30T22:54:51.821Z LH:status Getting artifact: Stylesheets
+2026-11-30T22:54:51.831Z LH:TraceElements:error Dependency "RootCauses" failed with exception: Cannot read properties of undefined (reading 'frame_sequence')
+2026-11-30T22:54:51.831Z LH:status Getting artifact: ViewportDimensions
+2026-11-30T22:54:51.833Z LH:status Getting artifact: devtoolsLogs
+2026-11-30T22:54:51.833Z LH:status Getting artifact: traces
+2026-11-30T22:54:51.834Z LH:status Getting artifact: FullPageScreenshot
+2026-11-30T22:54:52.960Z LH:status Getting artifact: BFCacheFailures
+2026-11-30T22:54:53.280Z LH:status Analyzing and running audits...
+2026-11-30T22:54:53.281Z LH:status Auditing: Uses HTTPS
+2026-11-30T22:54:53.284Z LH:status Auditing: Redirects HTTP traffic to HTTPS
+2026-11-30T22:54:53.286Z LH:status Auditing: Has a `<meta name="viewport">` tag with `width` or `initial-scale`
+2026-11-30T22:54:53.288Z LH:status Auditing: First Contentful Paint
+2026-11-30T22:54:53.322Z LH:status Auditing: Largest Contentful Paint
+2026-11-30T22:54:53.329Z LH:status Auditing: First Meaningful Paint
+2026-11-30T22:54:53.331Z LH:status Auditing: Speed Index
+2026-11-30T22:54:53.595Z LH:status Auditing: Screenshot Thumbnails
+2026-11-30T22:54:53.596Z LH:status Auditing: Final Screenshot
+2026-11-30T22:54:53.597Z LH:status Auditing: Total Blocking Time
+2026-11-30T22:54:53.604Z LH:status Auditing: Max Potential First Input Delay
+2026-11-30T22:54:53.609Z LH:status Auditing: Cumulative Layout Shift
+2026-11-30T22:54:53.679Z LH:status Auditing: No browser errors logged to the console
+2026-11-30T22:54:53.682Z LH:status Auditing: Initial server response time was short
+2026-11-30T22:54:53.684Z LH:status Auditing: Time to Interactive
+2026-11-30T22:54:53.686Z LH:status Auditing: User Timing marks and measures
+2026-11-30T22:54:53.688Z LH:status Auditing: Avoid chaining critical requests
+2026-11-30T22:54:53.708Z LH:status Auditing: Avoid multiple page redirects
+2026-11-30T22:54:53.711Z LH:status Auditing: Displays images with correct aspect ratio
+2026-11-30T22:54:53.713Z LH:status Auditing: Serves images with appropriate resolution
+2026-11-30T22:54:53.716Z LH:status Auditing: Avoids deprecated APIs
+2026-11-30T22:54:53.720Z LH:status Auditing: Avoids third-party cookies
+2026-11-30T22:54:53.724Z LH:status Auditing: Minimizes main-thread work
+2026-11-30T22:54:53.733Z LH:status Auditing: JavaScript execution time
+2026-11-30T22:54:53.739Z LH:status Auditing: Preconnect to required origins
+2026-11-30T22:54:53.743Z LH:status Auditing: All text remains visible during webfont loads
+2026-11-30T22:54:53.745Z LH:status Auditing: Diagnostics
+2026-11-30T22:54:53.746Z LH:status Auditing: Network Requests
+2026-11-30T22:54:53.749Z LH:status Auditing: Network Round Trip Times
+2026-11-30T22:54:53.752Z LH:status Auditing: Server Backend Latencies
+2026-11-30T22:54:53.754Z LH:status Auditing: Tasks
+2026-11-30T22:54:53.754Z LH:status Auditing: Metrics
+2026-11-30T22:54:53.758Z LH:status Auditing: Resources Summary
+2026-11-30T22:54:53.760Z LH:status Auditing: Minimize third-party usage
+2026-11-30T22:54:53.764Z LH:status Auditing: Lazy load third-party resources with facades
+2026-11-30T22:54:53.766Z LH:status Auditing: Largest Contentful Paint element
+2026-11-30T22:54:53.767Z LH:Runner:warn TraceElements gatherer, required by audit largest-contentful-paint-element, encountered an error: Dependency "RootCauses" failed with exception: Cannot read properties of undefined (reading 'frame_sequence')
+2026-11-30T22:54:53.769Z LH:status Auditing: Largest Contentful Paint image was not lazily loaded
+2026-11-30T22:54:53.770Z LH:Runner:warn TraceElements gatherer, required by audit lcp-lazy-loaded, encountered an error: Dependency "RootCauses" failed with exception: Cannot read properties of undefined (reading 'frame_sequence')
+2026-11-30T22:54:53.772Z LH:status Auditing: Avoid large layout shifts
+2026-11-30T22:54:53.772Z LH:Runner:warn RootCauses gatherer, required by audit layout-shifts, encountered an error: Cannot read properties of undefined (reading 'frame_sequence')
+2026-11-30T22:54:53.774Z LH:status Auditing: Avoid long main-thread tasks
+2026-11-30T22:54:53.782Z LH:status Auditing: Avoid non-composited animations
+2026-11-30T22:54:53.782Z LH:Runner:warn TraceElements gatherer, required by audit non-composited-animations, encountered an error: Dependency "RootCauses" failed with exception: Cannot read properties of undefined (reading 'frame_sequence')
+2026-11-30T22:54:53.783Z LH:status Auditing: Image elements have explicit `width` and `height`
+2026-11-30T22:54:53.785Z LH:status Auditing: Page has valid source maps
+2026-11-30T22:54:53.787Z LH:status Auditing: Preload Largest Contentful Paint image
+2026-11-30T22:54:53.787Z LH:Runner:warn TraceElements gatherer, required by audit prioritize-lcp-image, encountered an error: Dependency "RootCauses" failed with exception: Cannot read properties of undefined (reading 'frame_sequence')
+2026-11-30T22:54:53.788Z LH:status Auditing: Ensure CSP is effective against XSS attacks
+2026-11-30T22:54:53.794Z LH:status Auditing: Script Treemap Data
+2026-11-30T22:54:53.797Z LH:status Auditing: `[accesskey]` values are unique
+2026-11-30T22:54:53.800Z LH:status Auditing: `[aria-*]` attributes match their roles
+2026-11-30T22:54:53.808Z LH:status Auditing: Uses ARIA roles only on compatible elements
+2026-11-30T22:54:53.815Z LH:status Auditing: `button`, `link`, and `menuitem` elements have accessible names
+2026-11-30T22:54:53.817Z LH:status Auditing: ARIA attributes are used as specified for the element's role
+2026-11-30T22:54:53.824Z LH:status Auditing: Deprecated ARIA roles were not used
+2026-11-30T22:54:53.826Z LH:status Auditing: Elements with `role="dialog"` or `role="alertdialog"` have accessible names.
+2026-11-30T22:54:53.828Z LH:status Auditing: `[aria-hidden="true"]` is not present on the document `<body>`
+2026-11-30T22:54:53.836Z LH:status Auditing: `[aria-hidden="true"]` elements do not contain focusable descendents
+2026-11-30T22:54:53.847Z LH:status Auditing: ARIA input fields have accessible names
+2026-11-30T22:54:53.850Z LH:status Auditing: ARIA `meter` elements have accessible names
+2026-11-30T22:54:53.853Z LH:status Auditing: ARIA `progressbar` elements have accessible names
+2026-11-30T22:54:53.856Z LH:status Auditing: Elements use only permitted ARIA attributes
+2026-11-30T22:54:53.864Z LH:status Auditing: `[role]`s have all required `[aria-*]` attributes
+2026-11-30T22:54:53.868Z LH:status Auditing: Elements with an ARIA `[role]` that require children to contain a specific `[role]` have all required children.
+2026-11-30T22:54:53.871Z LH:status Auditing: `[role]`s are contained by their required parent element
+2026-11-30T22:54:53.874Z LH:status Auditing: `[role]` values are valid
+2026-11-30T22:54:53.876Z LH:status Auditing: Elements with the `role=text` attribute do not have focusable descendents.
+2026-11-30T22:54:53.878Z LH:status Auditing: ARIA toggle fields have accessible names
+2026-11-30T22:54:53.881Z LH:status Auditing: ARIA `tooltip` elements have accessible names
+2026-11-30T22:54:53.884Z LH:status Auditing: ARIA `treeitem` elements have accessible names
+2026-11-30T22:54:53.887Z LH:status Auditing: `[aria-*]` attributes have valid values
+2026-11-30T22:54:53.893Z LH:status Auditing: `[aria-*]` attributes are valid and not misspelled
+2026-11-30T22:54:53.898Z LH:status Auditing: Buttons have an accessible name
+2026-11-30T22:54:53.903Z LH:status Auditing: The page contains a heading, skip link, or landmark region
+2026-11-30T22:54:53.907Z LH:status Auditing: Background and foreground colors have a sufficient contrast ratio
+2026-11-30T22:54:53.913Z LH:status Auditing: `<dl>`'s contain only properly-ordered `<dt>` and `<dd>` groups, `<script>`, `<template>` or `<div>` elements.
+2026-11-30T22:54:53.916Z LH:status Auditing: Definition list items are wrapped in `<dl>` elements
+2026-11-30T22:54:53.919Z LH:status Auditing: Document has a `<title>` element
+2026-11-30T22:54:53.926Z LH:status Auditing: ARIA IDs are unique
+2026-11-30T22:54:53.933Z LH:status Auditing: All heading elements contain content.
+2026-11-30T22:54:53.940Z LH:status Auditing: No form fields have multiple labels
+2026-11-30T22:54:53.954Z LH:status Auditing: `<frame>` or `<iframe>` elements have a title
+2026-11-30T22:54:53.958Z LH:status Auditing: Heading elements appear in a sequentially-descending order
+2026-11-30T22:54:53.965Z LH:status Auditing: `<html>` element has a `[lang]` attribute
+2026-11-30T22:54:53.969Z LH:status Auditing: `<html>` element has a valid value for its `[lang]` attribute
+2026-11-30T22:54:53.974Z LH:status Auditing: `<html>` element has an `[xml:lang]` attribute with the same base language as the `[lang]` attribute.
+2026-11-30T22:54:53.977Z LH:status Auditing: Identical links have the same purpose.
+2026-11-30T22:54:53.980Z LH:status Auditing: Image elements have `[alt]` attributes
+2026-11-30T22:54:53.983Z LH:status Auditing: Image elements do not have `[alt]` attributes that are redundant text.
+2026-11-30T22:54:53.987Z LH:status Auditing: Input buttons have discernible text.
+2026-11-30T22:54:53.990Z LH:status Auditing: `<input type="image">` elements have `[alt]` text
+2026-11-30T22:54:53.993Z LH:status Auditing: Elements with visible text labels have matching accessible names.
+2026-11-30T22:54:53.996Z LH:status Auditing: Form elements have associated labels
+2026-11-30T22:54:54.001Z LH:status Auditing: Document has a main landmark.
+2026-11-30T22:54:54.006Z LH:status Auditing: Links have a discernible name
+2026-11-30T22:54:54.009Z LH:status Auditing: Links are distinguishable without relying on color.
+2026-11-30T22:54:54.013Z LH:status Auditing: Lists contain only `<li>` elements and script supporting elements (`<script>` and `<template>`).
+2026-11-30T22:54:54.029Z LH:status Auditing: List items (`<li>`) are contained within `<ul>`, `<ol>` or `<menu>` parent elements
+2026-11-30T22:54:54.037Z LH:status Auditing: The document does not use `<meta http-equiv="refresh">`
+2026-11-30T22:54:54.040Z LH:status Auditing: `[user-scalable="no"]` is not used in the `<meta name="viewport">` element and the `[maximum-scale]` attribute is not less than 5.
+2026-11-30T22:54:54.049Z LH:status Auditing: `<object>` elements have alternate text
+2026-11-30T22:54:54.052Z LH:status Auditing: Select elements have associated label elements.
+2026-11-30T22:54:54.056Z LH:status Auditing: Skip links are focusable.
+2026-11-30T22:54:54.061Z LH:status Auditing: No element has a `[tabindex]` value greater than 0
+2026-11-30T22:54:54.067Z LH:status Auditing: Tables have different content in the summary attribute and `<caption>`.
+2026-11-30T22:54:54.073Z LH:status Auditing: Tables use `<caption>` instead of cells with the `[colspan]` attribute to indicate a caption.
+2026-11-30T22:54:54.077Z LH:status Auditing: Touch targets have sufficient size and spacing.
+2026-11-30T22:54:54.084Z LH:status Auditing: `<td>` elements in a large `<table>` have one or more table headers.
+2026-11-30T22:54:54.090Z LH:status Auditing: Cells in a `<table>` element that use the `[headers]` attribute refer to table cells within the same table.
+2026-11-30T22:54:54.094Z LH:status Auditing: `<th>` elements and elements with `[role="columnheader"/"rowheader"]` have data cells they describe.
+2026-11-30T22:54:54.098Z LH:status Auditing: `[lang]` attributes have a valid value
+2026-11-30T22:54:54.113Z LH:status Auditing: `<video>` elements contain a `<track>` element with `[kind="captions"]`
+2026-11-30T22:54:54.120Z LH:status Auditing: Custom controls have associated labels
+2026-11-30T22:54:54.120Z LH:status Auditing: Custom controls have ARIA roles
+2026-11-30T22:54:54.120Z LH:status Auditing: User focus is not accidentally trapped in a region
+2026-11-30T22:54:54.120Z LH:status Auditing: Interactive controls are keyboard focusable
+2026-11-30T22:54:54.120Z LH:status Auditing: Interactive elements indicate their purpose and state
+2026-11-30T22:54:54.120Z LH:status Auditing: The page has a logical tab order
+2026-11-30T22:54:54.120Z LH:status Auditing: The user's focus is directed to new content added to the page
+2026-11-30T22:54:54.121Z LH:status Auditing: Offscreen content is hidden from assistive technology
+2026-11-30T22:54:54.121Z LH:status Auditing: HTML5 landmark elements are used to improve navigation
+2026-11-30T22:54:54.121Z LH:status Auditing: Visual order on the page follows DOM order
+2026-11-30T22:54:54.121Z LH:status Auditing: Uses efficient cache policy on static assets
+2026-11-30T22:54:54.125Z LH:status Auditing: Avoids enormous network payloads
+2026-11-30T22:54:54.127Z LH:status Auditing: Defer offscreen images
+2026-11-30T22:54:54.131Z LH:status Auditing: Eliminate render-blocking resources
+2026-11-30T22:54:54.133Z LH:render-blocking-resources:warn Caught exception: Cannot read properties of undefined (reading 'frame_sequence')
+2026-11-30T22:54:54.134Z LH:status Auditing: Minify CSS
+2026-11-30T22:54:54.140Z LH:status Auditing: Minify JavaScript
+2026-11-30T22:54:54.154Z LH:status Auditing: Reduce unused CSS
+2026-11-30T22:54:54.158Z LH:status Auditing: Reduce unused JavaScript
+2026-11-30T22:54:54.163Z LH:status Auditing: Serve images in next-gen formats
+2026-11-30T22:54:54.167Z LH:status Auditing: Efficiently encode images
+2026-11-30T22:54:54.171Z LH:status Auditing: Enable text compression
+2026-11-30T22:54:54.176Z LH:status Auditing: Properly size images
+2026-11-30T22:54:54.179Z LH:status Auditing: Use video formats for animated content
+2026-11-30T22:54:54.183Z LH:status Auditing: Remove duplicate modules in JavaScript bundles
+2026-11-30T22:54:54.187Z LH:status Auditing: Avoid serving legacy JavaScript to modern browsers
+2026-11-30T22:54:54.259Z LH:status Auditing: Page has the HTML doctype
+2026-11-30T22:54:54.261Z LH:status Auditing: Properly defines charset
+2026-11-30T22:54:54.263Z LH:status Auditing: Avoids an excessive DOM size
+2026-11-30T22:54:54.265Z LH:status Auditing: Avoids requesting the geolocation permission on page load
+2026-11-30T22:54:54.267Z LH:status Auditing: No issues in the `Issues` panel in Chrome Devtools
+2026-11-30T22:54:54.268Z LH:status Auditing: Avoids `document.write()`
+2026-11-30T22:54:54.269Z LH:status Auditing: Detected JavaScript libraries
+2026-11-30T22:54:54.271Z LH:status Auditing: Avoids requesting the notification permission on page load
+2026-11-30T22:54:54.272Z LH:status Auditing: Allows users to paste into input fields
+2026-11-30T22:54:54.274Z LH:status Auditing: Use HTTP/2
+2026-11-30T22:54:54.279Z LH:status Auditing: Uses passive listeners to improve scrolling performance
+2026-11-30T22:54:54.281Z LH:status Auditing: Document has a meta description
+2026-11-30T22:54:54.282Z LH:status Auditing: Page has successful HTTP status code
+2026-11-30T22:54:54.283Z LH:status Auditing: Document uses legible font sizes
+2026-11-30T22:54:54.286Z LH:status Auditing: Links have descriptive text
+2026-11-30T22:54:54.287Z LH:status Auditing: Links are crawlable
+2026-11-30T22:54:54.288Z LH:status Auditing: Page isn’t blocked from indexing
+2026-11-30T22:54:54.290Z LH:status Auditing: robots.txt is valid
+2026-11-30T22:54:54.292Z LH:status Auditing: Document has a valid `hreflang`
+2026-11-30T22:54:54.294Z LH:status Auditing: Document has a valid `rel=canonical`
+2026-11-30T22:54:54.295Z LH:status Auditing: Structured data is valid
+2026-11-30T22:54:54.297Z LH:status Auditing: Page didn't prevent back/forward cache restoration
+2026-11-30T22:54:54.298Z LH:status Generating results...
+2026-11-30T22:54:54.360Z LH:Printer html output written to C:\Users\MARIA CAROLINA\Desktop\Projeto-QA-Raizes\raizes-do-nordeste-qa\evidencias\06-usabilidade\lighthouse-20261130-195403.report.html
+2026-11-30T22:54:54.360Z LH:CLI Protip: Run lighthouse with `--view` to immediately open the HTML report in your browser
+2026-11-30T22:54:54.363Z LH:Printer json output written to C:\Users\MARIA CAROLINA\Desktop\Projeto-QA-Raizes\raizes-do-nordeste-qa\evidencias\06-usabilidade\lighthouse-20261130-195403.report.json
+2026-11-30T22:54:54.363Z LH:ChromeLauncher Killing Chrome instance 19528

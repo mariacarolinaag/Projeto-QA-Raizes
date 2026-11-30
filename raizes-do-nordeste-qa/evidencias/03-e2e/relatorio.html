@@ -1,0 +1,84 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<title>Relatório E2E – Raízes do Nordeste</title>
+<style>body{font-family:system-ui,sans-serif;margin:24px;color:#2b2118}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:8px;vertical-align:top;font-size:14px}
+th{background:#a8461f;color:#fff;text-align:left}tr.ok td:nth-child(4){color:#2f6b3a;font-weight:700}tr.falha td:nth-child(4){color:#b3261e;font-weight:700}
+img{height:180px;margin:2px;border:1px solid #ccc}ul{margin:6px 0 0;padding-left:18px;color:#555}</style></head><body>
+<h1>Relatório de Testes E2E e Responsividade</h1>
+<p><strong>Sistema:</strong> Raízes do Nordeste – Pedido com Pagamento Simulado · <strong>Ferramenta:</strong> Selenium WebDriver 4.27.0 + Chrome 158.0.8127.88<br>
+<strong>Executado em:</strong> 30/11/2026, 19:54:28 · <strong>Resultado:</strong> 15 de 15 aprovados</p>
+<table><thead><tr><th>ID</th><th>Cenário</th><th>Requisitos</th><th>Status</th><th>Tempo</th><th>Evidências</th></tr></thead><tbody>
+    <tr class="ok">
+      <td><strong>E2E-01</strong></td><td>Fluxo completo de compra no celular em até 3 cliques<ul><li>Cliques após escolher o produto: 3 (meta ≤ 3)</li></ul></td>
+      <td>RQ03, CA11, RF01–RF07</td><td>APROVADO</td><td>1185 ms</td>
+      <td><a href="E2E-01a-cardapio.png"><img src="E2E-01a-cardapio.png" alt="E2E-01a-cardapio.png"></a><a href="E2E-01b-finalizacao.png"><img src="E2E-01b-finalizacao.png" alt="E2E-01b-finalizacao.png"></a><a href="E2E-01c-pedido-pago.png"><img src="E2E-01c-pedido-pago.png" alt="E2E-01c-pedido-pago.png"></a></td>
+    </tr>
+    <tr class="ok">
+      <td><strong>E2E-02</strong></td><td>Pagamento recusado exibe mensagem e não conclui o pedido<ul><li>Mensagem: Pagamento não autorizado. Tente outro cartão ou forma de pagamento.</li></ul></td>
+      <td>CA08, RF05</td><td>APROVADO</td><td>939 ms</td>
+      <td><a href="E2E-02-pagamento-recusado.png"><img src="E2E-02-pagamento-recusado.png" alt="E2E-02-pagamento-recusado.png"></a></td>
+    </tr>
+    <tr class="ok">
+      <td><strong>E2E-03</strong></td><td>Consentimento LGPD desmarcado por padrão e pedido concluído sem aceitar<ul><li>Checkbox &quot;Aceito receber promoções&quot; marcado ao abrir: false</li><li>Pedido concluído sem aceitar marketing</li></ul></td>
+      <td>CA12, RQ06, RNF03</td><td>APROVADO</td><td>534 ms</td>
+      <td><a href="E2E-03-consentimento-desmarcado.png"><img src="E2E-03-consentimento-desmarcado.png" alt="E2E-03-consentimento-desmarcado.png"></a></td>
+    </tr>
+    <tr class="ok">
+      <td><strong>E2E-04</strong></td><td>Quiosque de Caruaru não exibe produtos que exigem cozinha completa<ul><li>Cuscuz visível: false · Café da manhã completo visível: false · Bolo (sem estoque) visível: false</li></ul></td>
+      <td>CA02, RF02</td><td>APROVADO</td><td>275 ms</td>
+      <td><a href="E2E-04-cardapio-caruaru.png"><img src="E2E-04-cardapio-caruaru.png" alt="E2E-04-cardapio-caruaru.png"></a></td>
+    </tr>
+    <tr class="ok">
+      <td><strong>E2E-05</strong></td><td>Login com senha inválida exibe mensagem de erro<ul><li>Mensagem: E-mail ou senha incorretos.</li></ul></td>
+      <td>CTS02</td><td>APROVADO</td><td>668 ms</td>
+      <td><a href="E2E-05-login-invalido.png"><img src="E2E-05-login-invalido.png" alt="E2E-05-login-invalido.png"></a></td>
+    </tr>
+    <tr class="ok">
+      <td><strong>E2E-06</strong></td><td>Cliente logado usa 200 pontos como desconto<ul><li>Subtotal R$ 42,00 · Desconto − R$ 10,00 · Total R$ 32,00</li><li>Total: R$ 32,00 · você ganhou 32 pontos</li></ul></td>
+      <td>CA05, RF04</td><td>APROVADO</td><td>1923 ms</td>
+      <td><a href="E2E-06a-resgate-pontos.png"><img src="E2E-06a-resgate-pontos.png" alt="E2E-06a-resgate-pontos.png"></a><a href="E2E-06b-pedido-com-pontos.png"><img src="E2E-06b-pedido-com-pontos.png" alt="E2E-06b-pedido-com-pontos.png"></a></td>
+    </tr>
+    <tr class="ok">
+      <td><strong>E2E-07</strong></td><td>Botão &quot;Finalizar&quot; desabilitado com pedido vazio<ul><li>Finalizar habilitado com carrinho vazio: false · Barra: &quot;Seu pedido está vazio&quot;</li></ul></td>
+      <td>CA15</td><td>APROVADO</td><td>223 ms</td>
+      <td><a href="E2E-07-carrinho-vazio.png"><img src="E2E-07-carrinho-vazio.png" alt="E2E-07-carrinho-vazio.png"></a></td>
+    </tr>
+    <tr class="ok">
+      <td><strong>E2E-08</strong></td><td>Serviço de pagamento fora do ar: mensagem clara e nova tentativa com sucesso<ul><li>Mensagem: Não foi possível processar o pagamento. Nenhum valor foi cobrado.</li><li>Após o serviço voltar, a nova tentativa foi aprovada (mesmo pedido)</li></ul></td>
+      <td>CA09, RQ04</td><td>APROVADO</td><td>826 ms</td>
+      <td><a href="E2E-08a-pagamento-fora-do-ar.png"><img src="E2E-08a-pagamento-fora-do-ar.png" alt="E2E-08a-pagamento-fora-do-ar.png"></a><a href="E2E-08b-recuperacao.png"><img src="E2E-08b-recuperacao.png" alt="E2E-08b-recuperacao.png"></a></td>
+    </tr>
+    <tr class="ok">
+      <td><strong>RESP-01</strong></td><td>Responsividade – Android pequeno (Galaxy S8) (360×740)<ul><li>Largura da tela 360px · largura do conteúdo 360px · 9 elementos de toque</li><li>Sem rolagem horizontal · todos os alvos de toque ≥ 44px</li></ul></td>
+      <td>RNF01</td><td>APROVADO</td><td>644 ms</td>
+      <td><a href="RESP-01-360x740-cardapio.png"><img src="RESP-01-360x740-cardapio.png" alt="RESP-01-360x740-cardapio.png"></a><a href="RESP-01-360x740-finalizacao.png"><img src="RESP-01-360x740-finalizacao.png" alt="RESP-01-360x740-finalizacao.png"></a></td>
+    </tr>
+    <tr class="ok">
+      <td><strong>RESP-02</strong></td><td>Responsividade – iPhone 13 mini (375×812)<ul><li>Largura da tela 375px · largura do conteúdo 375px · 9 elementos de toque</li><li>Sem rolagem horizontal · todos os alvos de toque ≥ 44px</li></ul></td>
+      <td>RNF01</td><td>APROVADO</td><td>636 ms</td>
+      <td><a href="RESP-02-375x812-cardapio.png"><img src="RESP-02-375x812-cardapio.png" alt="RESP-02-375x812-cardapio.png"></a><a href="RESP-02-375x812-finalizacao.png"><img src="RESP-02-375x812-finalizacao.png" alt="RESP-02-375x812-finalizacao.png"></a></td>
+    </tr>
+    <tr class="ok">
+      <td><strong>RESP-03</strong></td><td>Responsividade – iPhone 14 (390×844)<ul><li>Largura da tela 390px · largura do conteúdo 390px · 9 elementos de toque</li><li>Sem rolagem horizontal · todos os alvos de toque ≥ 44px</li></ul></td>
+      <td>RNF01</td><td>APROVADO</td><td>643 ms</td>
+      <td><a href="RESP-03-390x844-cardapio.png"><img src="RESP-03-390x844-cardapio.png" alt="RESP-03-390x844-cardapio.png"></a><a href="RESP-03-390x844-finalizacao.png"><img src="RESP-03-390x844-finalizacao.png" alt="RESP-03-390x844-finalizacao.png"></a></td>
+    </tr>
+    <tr class="ok">
+      <td><strong>RESP-04</strong></td><td>Responsividade – iPhone 14 Pro Max (430×932)<ul><li>Largura da tela 430px · largura do conteúdo 430px · 9 elementos de toque</li><li>Sem rolagem horizontal · todos os alvos de toque ≥ 44px</li></ul></td>
+      <td>RNF01</td><td>APROVADO</td><td>621 ms</td>
+      <td><a href="RESP-04-430x932-cardapio.png"><img src="RESP-04-430x932-cardapio.png" alt="RESP-04-430x932-cardapio.png"></a><a href="RESP-04-430x932-finalizacao.png"><img src="RESP-04-430x932-finalizacao.png" alt="RESP-04-430x932-finalizacao.png"></a></td>
+    </tr>
+    <tr class="ok">
+      <td><strong>RESP-05</strong></td><td>Responsividade – Tablet (iPad) (768×1024)<ul><li>Largura da tela 768px · largura do conteúdo 768px · 9 elementos de toque</li><li>Sem rolagem horizontal · todos os alvos de toque ≥ 44px</li></ul></td>
+      <td>RNF01</td><td>APROVADO</td><td>709 ms</td>
+      <td><a href="RESP-05-768x1024-cardapio.png"><img src="RESP-05-768x1024-cardapio.png" alt="RESP-05-768x1024-cardapio.png"></a><a href="RESP-05-768x1024-finalizacao.png"><img src="RESP-05-768x1024-finalizacao.png" alt="RESP-05-768x1024-finalizacao.png"></a></td>
+    </tr>
+    <tr class="ok">
+      <td><strong>RESP-06</strong></td><td>Responsividade – Totem vertical (Full HD) (1080×1920)<ul><li>Largura da tela 1080px · largura do conteúdo 1080px · 9 elementos de toque</li><li>Sem rolagem horizontal · todos os alvos de toque ≥ 44px</li></ul></td>
+      <td>RNF01</td><td>APROVADO</td><td>957 ms</td>
+      <td><a href="RESP-06-1080x1920-cardapio.png"><img src="RESP-06-1080x1920-cardapio.png" alt="RESP-06-1080x1920-cardapio.png"></a><a href="RESP-06-1080x1920-finalizacao.png"><img src="RESP-06-1080x1920-finalizacao.png" alt="RESP-06-1080x1920-finalizacao.png"></a></td>
+    </tr>
+    <tr class="ok">
+      <td><strong>RESP-07</strong></td><td>Responsividade – Desktop (1366×768)<ul><li>Largura da tela 1351px · largura do conteúdo 1351px · 9 elementos de toque</li><li>Sem rolagem horizontal · todos os alvos de toque ≥ 44px</li></ul></td>
+      <td>RNF01</td><td>APROVADO</td><td>729 ms</td>
+      <td><a href="RESP-07-1366x768-cardapio.png"><img src="RESP-07-1366x768-cardapio.png" alt="RESP-07-1366x768-cardapio.png"></a><a href="RESP-07-1366x768-finalizacao.png"><img src="RESP-07-1366x768-finalizacao.png" alt="RESP-07-1366x768-finalizacao.png"></a></td>
+    </tr></tbody></table></body></html>

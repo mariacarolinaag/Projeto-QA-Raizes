@@ -1,0 +1,70 @@
+# Plano de varredura de segurança – OWASP ZAP (Automation Framework)
+# Uso: zap.bat -cmd -autorun plano-zap.yaml
+# Alvo: sistema simulado local (http://127.0.0.1:3000). Requisitos: RQ05 (zero vulnerabilidades altas).
+env:
+  contexts:
+    - name: raizes
+      urls:
+        - http://127.0.0.1:3000
+      includePaths:
+        - http://127.0.0.1:3000.*
+      excludePaths:
+        - http://127.0.0.1:3000/api/test/.*
+  parameters:
+    failOnError: false
+    failOnWarning: false
+    progressToStdout: true
+
+jobs:
+  # 1) Ensina ao ZAP as rotas da API (a tela é uma SPA, o spider não as descobre sozinho)
+  - type: requestor
+    name: rotas-da-api
+    requests:
+      - url: http://127.0.0.1:3000/
+      - url: http://127.0.0.1:3000/api/saude
+      - url: http://127.0.0.1:3000/api/unidades
+      - url: http://127.0.0.1:3000/api/unidades/u1/cardapio
+      - url: http://127.0.0.1:3000/api/auth/login
+        method: POST
+        headers:
+          - "Content-Type: application/json"
+        data: '{"email":"teste.zap@teste.com","senha":"qualquer"}'
+      - url: http://127.0.0.1:3000/api/pedidos
+        method: POST
+        headers:
+          - "Content-Type: application/json"
+        data: '{"unidadeId":"u1","itens":[{"produtoId":"p1","quantidade":1}],"canal":"APP","consentimentoMarketing":false}'
+      - url: http://127.0.0.1:3000/api/unidades/u1/cozinha
+      - url: http://127.0.0.1:3000/api/auditoria
+      - url: http://127.0.0.1:3000/api/relatorios/vendas
+
+  # 2) Rastreamento das páginas e arquivos estáticos
+  - type: spider
+    parameters:
+      context: raizes
+      maxDuration: 1
+
+  # 3) Análise passiva (cabeçalhos, cookies, vazamento de informação)
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 2
+
+  # 4) Varredura ativa (simula ataques: injeção SQL, XSS, path traversal, etc.)
+  - type: activeScan
+    parameters:
+      context: raizes
+      maxRuleDurationInMins: 1
+      maxScanDurationInMins: 10
+
+  # 5) Relatórios
+  - type: report
+    parameters:
+      template: traditional-html
+      reportDir: "C:/Users/MARIA CAROLINA/Desktop/Projeto-QA-Raizes/raizes-do-nordeste-qa/evidencias/05-seguranca"
+      reportFile: relatorio-zap
+      reportTitle: "Raízes do Nordeste – Varredura de Segurança (OWASP ZAP)"
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: "C:/Users/MARIA CAROLINA/Desktop/Projeto-QA-Raizes/raizes-do-nordeste-qa/evidencias/05-seguranca"
+      reportFile: relatorio-zap

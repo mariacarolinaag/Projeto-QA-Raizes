@@ -1,0 +1,43 @@
+
+> raizes-do-nordeste-sistema-simulado@1.0.0 test:e2e
+> node testes/e2e/executar-e2e.js
+
+✔ E2E-01 – Fluxo completo de compra no celular em até 3 cliques (953 ms)
+     Cliques após escolher o produto: 3 (meta ≤ 3)
+✔ E2E-02 – Pagamento recusado exibe mensagem e não conclui o pedido (959 ms)
+     Mensagem: Pagamento não autorizado. Tente outro cartão ou forma de pagamento.
+✔ E2E-03 – Consentimento LGPD desmarcado por padrão e pedido concluído sem aceitar (813 ms)
+     Checkbox "Aceito receber promoções" marcado ao abrir: false
+     Pedido concluído sem aceitar marketing
+✔ E2E-04 – Quiosque de Caruaru não exibe produtos que exigem cozinha completa (527 ms)
+     Cuscuz visível: false · Café da manhã completo visível: false · Bolo (sem estoque) visível: false
+✔ E2E-05 – Login com senha inválida exibe mensagem de erro (1288 ms)
+     Mensagem: E-mail ou senha incorretos.
+✔ E2E-06 – Cliente logado usa 200 pontos como desconto (3679 ms)
+     Subtotal R$ 42,00 · Desconto − R$ 10,00 · Total R$ 32,00
+     Total: R$ 32,00 · você ganhou 32 pontos
+✔ E2E-07 – Botão "Finalizar" desabilitado com pedido vazio (685 ms)
+     Finalizar habilitado com carrinho vazio: false · Barra: "Seu pedido está vazio"
+✔ E2E-08 – Serviço de pagamento fora do ar: mensagem clara e nova tentativa com sucesso (1434 ms)
+     Mensagem: Não foi possível processar o pagamento. Nenhum valor foi cobrado.
+     Após o serviço voltar, a nova tentativa foi aprovada (mesmo pedido)
+✔ RESP-01 – Responsividade – Android pequeno (Galaxy S8) (360×740) (1043 ms)
+     Largura da tela 360px · largura do conteúdo 360px · 9 elementos de toque
+     Sem rolagem horizontal · todos os alvos de toque ≥ 44px
+✔ RESP-02 – Responsividade – iPhone 13 mini (375×812) (1078 ms)
+     Largura da tela 375px · largura do conteúdo 375px · 9 elementos de toque
+     Sem rolagem horizontal · todos os alvos de toque ≥ 44px
+✔ RESP-03 – Responsividade – iPhone 14 (390×844) (1154 ms)
+     Largura da tela 390px · largura do conteúdo 390px · 9 elementos de toque
+     Sem rolagem horizontal · todos os alvos de toque ≥ 44px
+✔ RESP-04 – Responsividade – iPhone 14 Pro Max (430×932) (1535 ms)
+     Largura da tela 430px · largura do conteúdo 430px · 9 elementos de toque
+     Sem rolagem horizontal · todos os alvos de toque ≥ 44px
+✘ RESP-05 – Responsividade – Tablet (iPad) (768×1024) (183 ms)
+     ERRO: fetch failed
+✘ RESP-06 – Responsividade – Totem vertical (Full HD) (1080×1920) (114 ms)
+     ERRO: fetch failed
+✘ RESP-07 – Responsividade – Desktop (1366×768) (108 ms)
+     ERRO: fetch failed
+
+Resultado: 12/15 aprovados · relatório em C:\Users\MARIA CAROLINA\Desktop\Projeto-QA-Raizes\raizes-do-nordeste-qa\evidencias\03-e2e\relatorio.html

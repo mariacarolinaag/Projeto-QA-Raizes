@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Faça seu pedido na Raízes do Nordeste">
+  <meta name="theme-color" content="#a8461f">
+  <title>Raízes do Nordeste – Pedidos</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="marca" data-testid="marca">Raízes <span>do Nordeste</span></div>
+    <div class="conta">
+      <span id="saudacao" data-testid="saudacao"></span>
+      <button id="btn-entrar" class="link" type="button" data-testid="btn-entrar">Entrar</button>
+      <button id="btn-sair" class="link" type="button" data-testid="btn-sair" hidden>Sair</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- 1. Escolha da unidade -->
+    <section id="tela-unidades" class="tela" aria-labelledby="titulo-unidades">
+      <h1 id="titulo-unidades">Escolha a unidade</h1>
+      <p class="sub">O cardápio muda conforme a loja.</p>
+      <ul id="lista-unidades" class="lista-unidades" data-testid="lista-unidades"></ul>
+    </section>
+
+    <!-- 2. Cardápio -->
+    <section id="tela-cardapio" class="tela" hidden aria-labelledby="nome-unidade">
+      <button id="btn-trocar-unidade" class="link voltar" type="button" data-testid="btn-trocar-unidade">‹ Trocar unidade</button>
+      <h1 id="nome-unidade" data-testid="nome-unidade"></h1>
+      <p id="tipo-cozinha" class="sub"></p>
+      <div id="lista-produtos" data-testid="lista-produtos"></div>
+    </section>
+
+    <!-- 3. Finalização -->
+    <section id="tela-checkout" class="tela" hidden aria-labelledby="titulo-checkout">
+      <button id="btn-voltar-cardapio" class="link voltar" type="button" data-testid="btn-voltar-cardapio">‹ Continuar comprando</button>
+      <h1 id="titulo-checkout">Seu pedido</h1>
+      <ul id="itens-checkout" class="itens-checkout" data-testid="itens-checkout"></ul>
+
+      <div id="bloco-pontos" class="cartao" hidden data-testid="bloco-pontos">
+        <label for="input-pontos">Usar pontos de fidelidade</label>
+        <p class="sub">Saldo: <strong id="saldo-pontos" data-testid="saldo-pontos">0</strong> pontos · 100 pontos = R$ 5,00</p>
+        <input id="input-pontos" type="number" min="0" step="100" value="0" inputmode="numeric" data-testid="input-pontos">
+      </div>
+
+      <dl class="resumo">
+        <dt>Subtotal</dt><dd id="subtotal" data-testid="subtotal"></dd>
+        <dt>Desconto</dt><dd id="desconto" data-testid="desconto"></dd>
+        <dt class="total">Total</dt><dd id="total" class="total" data-testid="total"></dd>
+      </dl>
+
+      <label for="select-pagamento">Forma de pagamento <small>(simulada)</small></label>
+      <select id="select-pagamento" data-testid="select-pagamento">
+        <option value="TESTE-APROVADO">Cartão de teste – aprovado</option>
+        <option value="TESTE-NEGADO">Cartão de teste – recusado</option>
+      </select>
+
+      <label class="consentimento">
+        <input type="checkbox" id="consentimento" data-testid="consentimento">
+        <span>Aceito receber promoções da Raízes do Nordeste <small>(opcional)</small></span>
+      </label>
+      <p class="aviso-lgpd">Seus dados são usados somente para processar este pedido, conforme a LGPD.</p>
+
+      <div id="mensagem-checkout" class="mensagem" role="alert" aria-live="assertive" data-testid="mensagem"></div>
+      <button id="btn-pagar" class="primario" type="button" data-testid="btn-pagar">Pagar</button>
+    </section>
+
+    <!-- 4. Acompanhamento -->
+    <section id="tela-status" class="tela" hidden aria-labelledby="titulo-status">
+      <h1 id="titulo-status">Pedido nº <span id="numero-pedido" data-testid="numero-pedido"></span></h1>
+      <p class="status-atual">Status: <strong id="status-pedido" data-testid="status-pedido" aria-live="polite"></strong></p>
+      <ol id="linha-tempo" class="linha-tempo" data-testid="linha-tempo"></ol>
+      <p id="total-pago" class="sub" data-testid="total-pago"></p>
+      <button id="btn-novo-pedido" class="primario" type="button" data-testid="btn-novo-pedido">Fazer novo pedido</button>
+    </section>
+
+    <!-- Login -->
+    <section id="tela-login" class="tela" hidden aria-labelledby="titulo-login">
+      <h1 id="titulo-login">Entrar</h1>
+      <form id="form-login" novalidate>
+        <label for="email">E-mail</label>
+        <input id="email" type="email" autocomplete="username" required data-testid="input-email">
+        <label for="senha">Senha</label>
+        <input id="senha" type="password" autocomplete="current-password" required data-testid="input-senha">
+        <div id="mensagem-login" class="mensagem" role="alert" aria-live="assertive" data-testid="mensagem-login"></div>
+        <button class="primario" type="submit" data-testid="btn-login">Entrar</button>
+        <button id="btn-cancelar-login" class="link" type="button" data-testid="btn-cancelar-login">Voltar</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="barra-carrinho" class="barra-carrinho" hidden data-testid="barra-carrinho">
+    <span id="resumo-carrinho" data-testid="resumo-carrinho"></span>
+    <button id="btn-finalizar" class="primario" type="button" disabled data-testid="btn-finalizar">Finalizar</button>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

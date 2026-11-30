@@ -1,0 +1,9 @@
+Execucao 20261130-195403 (codigo de saida 0 = o comando terminou sem erro) 
+Jest: codigo 0 
+Newman: codigo 0 
+Selenium: codigo 0 
+Lighthouse: codigo 0 
+ZAP: NAO EXECUTADO, zap-2.17.0.jar nao encontrado 
+DES-01: codigo 0 - conferir erros e p95 no painel 
+DES-02: codigo 0 - conferir erros e p95 no painel 
+Sistema respondeu depois do DES-02 

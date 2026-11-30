@@ -1,0 +1,31 @@
+{
+  "name": "raizes-do-nordeste-sistema-simulado",
+  "version": "1.0.0",
+  "description": "Sistema simulado de pedidos da rede Raízes do Nordeste, usado para avaliação de Qualidade de Software (QA). Pagamento apenas simulado.",
+  "private": true,
+  "main": "start.js",
+  "scripts": {
+    "start": "node start.js",
+    "test:unit": "jest testes/unitarios --coverage",
+    "test:api": "newman run testes/api/raizes-api.postman_collection.json -e testes/api/local.postman_environment.json -r cli,htmlextra,junit --reporter-htmlextra-export ../evidencias/02-api/relatorio-newman.html --reporter-junit-export ../evidencias/02-api/resultado-newman.xml",
+    "test:e2e": "node testes/e2e/executar-e2e.js"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": ["src/regras.js"],
+    "coverageDirectory": "../evidencias/01-unitarios/cobertura",
+    "coverageReporters": ["text", "html", "json-summary"],
+    "coverageThreshold": { "global": { "lines": 80, "branches": 80 } }
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "4.21.2"
+  },
+  "devDependencies": {
+    "jest": "29.7.0",
+    "lighthouse": "12.2.1",
+    "newman": "6.2.1",
+    "newman-reporter-htmlextra": "1.23.1",
+    "selenium-webdriver": "4.27.0"
+  }
+}

@@ -1,0 +1,15 @@
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+WARN StatusConsoleListener The use of package scanning to locate plugins is deprecated and will be removed in a future release
+Creating summariser <summary>
+Created the tree successfully using testes\desempenho\plano-carga.jmx
+Starting standalone test @ 2026 Nov 30 19:54:58 BRT (1796079298827)
+Waiting for possible Shutdown/StopTestNow/HeapDump/ThreadDump message on port 4445
+summary +      7 in 00:00:01 =    6.1/s Avg:    26 Min:     2 Max:   126 Err:     0 (0.00%) Active: 13 Started: 13 Finished: 0
+summary +   9072 in 00:00:30 =  303.4/s Avg:     4 Min:     0 Max:   126 Err:     0 (0.00%) Active: 387 Started: 500 Finished: 113
+summary =   9079 in 00:00:31 =  292.4/s Avg:     4 Min:     0 Max:   126 Err:     0 (0.00%)
+summary +   5927 in 00:00:25 =  238.4/s Avg:     2 Min:     0 Max:    44 Err:     0 (0.00%) Active: 0 Started: 500 Finished: 500
+summary =  15006 in 00:00:56 =  268.4/s Avg:     3 Min:     0 Max:   126 Err:     0 (0.00%)
+Tidying up ...    @ 2026 Nov 30 19:55:54 BRT (1796079354864)
+... end of run
